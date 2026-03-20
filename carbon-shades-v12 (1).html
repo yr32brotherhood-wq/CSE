@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon Shades Entertainment — Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── DESIGN TOKENS ── */
+:root{
+  --c0:#040406;--c1:#08080b;--c2:#0e0e12;--c3:#141418;--c4:#1c1c22;
+  --c5:#242430;--c6:#2e2e3a;--dim:#404050;--mu:#585868;--mi:#787888;
+  --pa:#9898a8;--of:#c8c8d8;--wh:#e4e4f0;
+  --g:#39ff7e;--g2:#5fffa0;--g3:#20dd5a;--g4:#0faa44;
+  --gg:rgba(57,255,126,.07);--gl:rgba(57,255,126,.18);
+  --gb:0 0 0 1px rgba(57,255,126,.25),0 0 24px rgba(57,255,126,.2);
+  --ln:rgba(255,255,255,.04);--la:rgba(57,255,126,.14);
+  --D:'Chakra Petch',sans-serif;--B:'Space Grotesk',sans-serif;--M:'JetBrains Mono',monospace;
+  --nav:62px; --r:0px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--c0);color:var(--of);font-family:var(--B);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.01) 0,rgba(255,255,255,.01) 1px,transparent 1px,transparent 16px),
+  repeating-linear-gradient(-45deg,rgba(57,255,126,.008) 0,rgba(57,255,126,.008) 1px,transparent 1px,transparent 16px)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--c0)}::-webkit-scrollbar-thumb{background:var(--g)}
+::selection{background:var(--g);color:var(--c0)}
+.pg{display:none;padding-top:var(--nav);min-height:100vh;position:relative;z-index:1}
+.pg.on{display:block}
+
+/* ═══════════════ NAV ═══════════════ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:800;height:var(--nav);
+  background:rgba(4,4,6,.97);backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--la);display:flex;align-items:center;padding:0 24px;gap:10px}
+.n-brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.n-logo{width:36px;height:36px;background:var(--gg);border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.n-logo img{height:22px;width:auto;filter:invert(1) sepia(1) saturate(8) hue-rotate(90deg) brightness(1.1)}
+.n-name{font-family:var(--D);font-size:11px;font-weight:700;font-style:italic;letter-spacing:2.5px;color:var(--wh);text-transform:uppercase;line-height:1}
+.n-name span{display:block;font-family:var(--M);font-size:6px;letter-spacing:4px;color:var(--g);margin-top:3px;font-style:normal;font-weight:400}
+
+/* Search */
+.n-sw{flex:1;max-width:400px;margin:0 6px;position:relative}
+.n-si-wrap{width:100%;display:flex;align-items:center;gap:8px;background:var(--c3);border:1px solid var(--c5);padding:0 12px;height:34px;transition:all .2s;clip-path:polygon(0 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%)}
+.n-si-wrap:focus-within{border-color:var(--g);background:var(--c2);box-shadow:var(--gb)}
+.n-si-wrap svg{width:13px;height:13px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0}
+.n-si-wrap input{flex:1;background:transparent;border:none;font-family:var(--D);font-size:12px;color:var(--wh);outline:none;font-style:italic}
+.n-si-wrap input::placeholder{color:var(--dim)}
+.n-kbd{font-family:var(--M);font-size:8px;color:var(--dim);padding:2px 6px;border:1px solid var(--c5);flex-shrink:0}
+.n-si-wrap:focus-within .n-kbd{display:none}
+.n-clr-btn{display:none;color:var(--g);font-family:var(--M);font-size:10px;cursor:pointer;flex-shrink:0}
+.n-si-wrap:focus-within .n-clr-btn.vis{display:block}
+#srD{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--c1);border:1px solid var(--la);border-top:2px solid var(--g);z-index:900;display:none;max-height:400px;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.98)}
+#srD.on{display:block}
+#srD::-webkit-scrollbar{width:2px}
+.sr-hd{padding:6px 13px;background:var(--c3);font-family:var(--M);font-size:7px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between}
+.sr-ct{color:var(--g)}
+.sr-sec{padding:5px 13px 3px;font-family:var(--M);font-size:7px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;background:var(--c2)}
+.sr-row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid var(--ln);cursor:pointer;transition:background .1s}
+.sr-row:hover,.sr-row:focus{background:var(--gg);outline:none}
+.sr-row:hover .sr-nm{color:var(--g)}
+.sr-ic{width:30px;height:30px;background:var(--c3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px))}
+.sr-inf{flex:1;min-width:0}
+.sr-nm{font-family:var(--D);font-size:12px;font-weight:600;color:var(--of);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .1s}
+.sr-nm mark{background:transparent;color:var(--g);font-weight:700}
+.sr-sb{font-family:var(--M);font-size:7.5px;color:var(--mu);margin-top:1px}
+.sr-bg{font-family:var(--M);font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:2px 7px;flex-shrink:0}
+.bgt{background:var(--gg);color:var(--g);border:1px solid var(--gl)}
+.bga{background:rgba(0,200,255,.07);color:#00c8ff;border:1px solid rgba(0,200,255,.2)}
+.bgr{background:rgba(200,100,255,.07);color:#c864ff;border:1px solid rgba(200,100,255,.2)}
+.bgp{background:rgba(255,200,0,.07);color:#ffc800;border:1px solid rgba(255,200,0,.2)}
+.sr-nil{padding:22px;text-align:center;font-family:var(--M);font-size:9px;letter-spacing:3px;color:var(--mu);text-transform:uppercase}
+
+/* Nav links */
+.n-links{display:flex;align-items:center;margin-left:2px}
+.nl{padding:9px 11px;font-family:var(--D);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mu);background:none;border:none;cursor:pointer;transition:color .15s;position:relative}
+.nl::after{content:'';position:absolute;bottom:-1px;left:11px;right:11px;height:2px;background:var(--g);transform:scaleX(0);transition:transform .2s;box-shadow:0 0 8px rgba(57,255,126,.8)}
+.nl:hover,.nl.on{color:var(--wh)}.nl.on::after,.nl:hover::after{transform:scaleX(1)}
+
+/* Nav right */
+.n-right{display:flex;align-items:center;gap:7px;flex-shrink:0;margin-left:auto}
+.n-yt{display:flex;align-items:center;gap:6px;padding:7px 12px;font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--wh);background:#b00;text-decoration:none;transition:background .18s;font-style:italic}
+.n-yt:hover{background:#d30}
+.n-yt svg{width:12px;height:12px;fill:currentColor}
+.n-cart{display:flex;align-items:center;gap:6px;padding:7px 12px;font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pa);border:1px solid var(--c5);background:transparent;cursor:pointer;transition:all .18s;position:relative}
+.n-cart:hover{border-color:var(--g);color:var(--g)}
+.n-cart svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:.5;fill-opacity:.1}
+.cbadge{position:absolute;top:-8px;right:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--g);color:var(--c0);font-family:var(--M);font-size:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(57,255,126,.5);font-weight:700}
+
+/* Hamburger */
+.n-ham{display:none;width:36px;height:36px;flex-direction:column;justify-content:center;gap:5px;background:transparent;border:1px solid var(--c5);cursor:pointer;align-items:center;transition:border-color .2s;flex-shrink:0}
+.n-ham:hover{border-color:var(--g)}
+.hl{width:16px;height:2px;background:var(--pa);transition:all .3s;transform-origin:center}
+.n-ham.open .hl:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.n-ham.open .hl:nth-child(2){opacity:0;transform:scaleX(0)}
+.n-ham.open .hl:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+
+/* ═══════════════ MOBILE NAV ═══════════════ */
+#mob-nav{position:fixed;top:var(--nav);left:0;right:0;bottom:0;z-index:799;background:rgba(4,4,6,.98);backdrop-filter:blur(20px);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .32s cubic-bezier(.25,.8,.25,1);overflow-y:auto;border-top:1px solid var(--la)}
+#mob-nav.open{transform:translateX(0)}
+.mob-search-box{padding:18px 18px 0}
+.mob-si{display:flex;align-items:center;gap:10px;background:var(--c3);border:1px solid var(--c5);padding:11px 14px;transition:border-color .2s}
+.mob-si:focus-within{border-color:var(--g)}
+.mob-si svg{width:14px;height:14px;stroke:var(--mu);fill:none;stroke-width:2;flex-shrink:0}
+.mob-si input{flex:1;background:transparent;border:none;font-family:var(--D);font-size:14px;color:var(--wh);outline:none;font-style:italic}
+.mob-si input::placeholder{color:var(--dim)}
+.mob-links{padding:10px 10px;flex:1}
+.mob-nl{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 10px;font-family:var(--D);font-size:17px;font-weight:700;font-style:italic;letter-spacing:2px;text-transform:uppercase;color:var(--mu);background:none;border:none;cursor:pointer;border-bottom:1px solid var(--ln);transition:color .15s;text-align:left}
+.mob-nl:hover,.mob-nl.on{color:var(--g)}
+.mob-nl svg{width:16px;height:16px;fill:currentColor;opacity:0;transition:opacity .15s;flex-shrink:0}
+.mob-nl:hover svg,.mob-nl.on svg{opacity:1}
+.mob-socials{padding:18px 18px 28px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--la);margin-top:8px}
+.mob-yt{display:flex;align-items:center;gap:9px;padding:12px 14px;background:#b00;color:var(--wh);text-decoration:none;font-family:var(--D);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-style:italic}
+.mob-ig{display:flex;align-items:center;gap:9px;padding:12px 14px;background:var(--c3);border:1px solid var(--c5);color:var(--pa);text-decoration:none;font-family:var(--D);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+#mobSrD{padding:0 18px 18px;display:none}
+#mobSrD .sr-row{background:var(--c2);margin-bottom:1px}
+
+/* ═══════════════ BUTTONS ═══════════════ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:var(--D);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s;text-decoration:none;white-space:nowrap;line-height:1}
+.btn svg{width:12px;height:12px;fill:currentColor;flex-shrink:0}
+.btn-g{background:var(--g);color:var(--c0);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.btn-g:hover{background:var(--g2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(57,255,126,.28)}
+.btn-ol{background:transparent;color:var(--of);border:1px solid var(--c5);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.btn-ol:hover{border-color:var(--g);color:var(--g);box-shadow:0 0 16px rgba(57,255,126,.1)}
+.btn-yt{background:#b00;color:var(--wh);clip-path:none;font-style:italic}
+.btn-yt:hover{background:#d30;transform:translateY(-1px)}
+.btn-sm{padding:7px 14px;font-size:10px;letter-spacing:2px}
+.btn-play{background:var(--g);color:var(--c0);width:32px;height:32px;padding:0;justify-content:center;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));flex-shrink:0}
+.btn-play:hover{background:var(--g2);transform:scale(1.08)}
+.btn-play svg{margin-left:2px}
+.btn-dl{background:transparent;color:var(--mu);border:1px solid var(--c5);width:32px;height:32px;padding:0;justify-content:center;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));flex-shrink:0}
+.btn-dl:hover{border-color:var(--g);color:var(--g)}
+
+/* ═══════════════ SHARED ═══════════════ */
+.W{max-width:1300px;margin:0 auto;padding:0 52px}
+.S{padding:80px 0}
+.Sdark{background:var(--c1);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:20px;margin-bottom:56px;border-bottom:1px solid var(--la);position:relative}
+.sh::after{content:'';position:absolute;bottom:-1px;left:0;width:48px;height:2px;background:var(--g);box-shadow:0 0 10px rgba(57,255,126,.7)}
+.sh-title{font-family:var(--D);font-size:clamp(32px,5vw,76px);font-weight:700;line-height:.84;letter-spacing:-1px;color:var(--wh);text-transform:uppercase;font-style:italic}
+.sh-title em{color:var(--g);font-style:normal;text-shadow:0 0 24px rgba(57,255,126,.28)}
+.sh-sub{font-family:var(--M);font-size:8px;letter-spacing:4px;color:var(--mu);text-transform:uppercase;display:block;margin-top:9px}
+.sh-more{display:flex;align-items:center;gap:8px;font-family:var(--D);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g);background:none;border:none;cursor:pointer;white-space:nowrap;transition:opacity .18s}
+.sh-more:hover{opacity:.6}.sh-more svg{width:13px;height:13px;fill:currentColor}
+
+/* Chip / badge */
+.chip{font-family:var(--M);font-size:7px;letter-spacing:3px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--c5);color:var(--mu)}
+.chip-g{border-color:var(--gl);color:var(--g);background:var(--gg)}
+.chip-y{border-color:rgba(255,200,0,.3);color:#ffc800;background:rgba(255,200,0,.06)}
+.chip-r{border-color:rgba(255,68,68,.3);color:#ff4444;background:rgba(255,68,68,.06)}
+.chip-b{border-color:rgba(0,200,255,.3);color:#00c8ff;background:rgba(0,200,255,.06)}
+.chip-p{border-color:rgba(200,100,255,.3);color:#c864ff;background:rgba(200,100,255,.06)}
+
+/* ═══════════════ HERO ═══════════════ */
+#home-hero{min-height:100vh;display:grid;grid-template-columns:1fr 340px;position:relative;overflow:hidden}
+#home-hero::before{content:'';position:absolute;top:0;left:calc(100% - 340px);width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--g),transparent);opacity:.25;pointer-events:none;z-index:1}
+.hl-wrap{padding:90px 56px 70px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hl-wrap::before{content:'CSE';position:absolute;bottom:-20px;right:20px;z-index:0;font-family:var(--D);font-size:200px;font-weight:700;font-style:italic;color:rgba(57,255,126,.018);line-height:1;pointer-events:none}
+.h-badge{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;margin-bottom:24px;position:relative;z-index:1;background:var(--c2);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));border:1px solid var(--gl)}
+.h-badge::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gg),transparent)}
+.h-badge img{height:48px;width:auto;filter:invert(1) sepia(1) saturate(8) hue-rotate(90deg) brightness(1.1);position:relative;z-index:1}
+.h-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;position:relative;z-index:1}
+.h-pip{width:7px;height:7px;background:var(--g);box-shadow:0 0 10px var(--g);animation:pip 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes pip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.5)}}
+.h-eyebrow span{font-family:var(--M);font-size:9px;letter-spacing:5px;color:var(--g);text-transform:uppercase}
+.h-h1{font-family:var(--D);font-size:clamp(50px,8vw,120px);font-weight:700;line-height:.81;letter-spacing:-1px;color:var(--wh);margin-bottom:24px;text-transform:uppercase;position:relative;z-index:1}
+.h-h1 .ga{color:var(--g);text-shadow:0 0 40px rgba(57,255,126,.4),0 0 90px rgba(57,255,126,.15);display:block;font-style:italic}
+.h-h1 .go{-webkit-text-stroke:1.5px rgba(255,255,255,.15);color:transparent;display:block;font-size:.43em;letter-spacing:7px;font-style:normal;font-weight:600}
+.h-desc{font-family:var(--B);font-size:15px;font-weight:400;line-height:1.9;color:var(--mi);max-width:480px;margin-bottom:34px;position:relative;z-index:1}
+.h-desc strong{color:var(--of);font-weight:600}
+.h-cta{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+
+/* Hero right stats */
+.hr-wrap{position:relative;z-index:2;display:flex;flex-direction:column;border-left:1px solid var(--la);background:rgba(8,8,11,.8)}
+.h-stats{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.hsc{padding:36px 24px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);position:relative;overflow:hidden;transition:background .2s;cursor:default}
+.hsc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transition:transform .3s;transform-origin:left;box-shadow:0 0 8px rgba(57,255,126,.7)}
+.hsc:hover::after{transform:scaleX(1)}
+.hsc:nth-child(even){border-right:none}.hsc:nth-child(3),.hsc:nth-child(4){border-bottom:none}
+.hsc:hover{background:var(--gg)}
+.hsc-n{font-family:var(--D);font-size:44px;font-weight:700;color:var(--wh);line-height:.88;display:block;margin-bottom:10px;letter-spacing:-1px;transition:all .2s}
+.hsc:hover .hsc-n{color:var(--g);text-shadow:0 0 24px rgba(57,255,126,.4)}
+.hsc-n sup{font-size:14px;color:var(--g);vertical-align:super}
+.hsc-l{font-family:var(--M);font-size:7px;letter-spacing:4px;color:var(--mu);text-transform:uppercase}
+.h-tags{padding:14px 22px;border-top:1px solid var(--la);display:flex;flex-wrap:wrap;gap:6px}
+.htag{padding:4px 10px;font-family:var(--M);font-size:7px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--c5);color:var(--mu);transition:all .18s;cursor:pointer;clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%)}
+.htag:hover{border-color:var(--g);color:var(--g);background:var(--gg)}
+
+/* Ticker */
+.ticker{background:var(--g);overflow:hidden;padding:9px 0;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:50px;z-index:1}
+.ticker::before{left:0;background:linear-gradient(to right,var(--g),transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,var(--g),transparent)}
+.tick-inner{display:inline-flex;animation:rtl 28s linear infinite;white-space:nowrap}
+@keyframes rtl{to{transform:translateX(-50%)}}
+.ti{font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--c0);padding:0 20px;font-style:italic}
+.tsep{color:rgba(0,0,0,.28);font-size:8px;padding:0 2px}
+
+/* ═══════════════ HOME FEATURED DROPS ═══════════════ */
+.feat-g{display:grid;grid-template-columns:2fr 1fr;gap:2px;background:var(--c5);border:1px solid var(--c5)}
+.feat-main{background:var(--c1);cursor:pointer;overflow:hidden;transition:background .22s;grid-row:span 3}
+.feat-main:hover{background:var(--c2)}.feat-main:hover .fm-t{color:var(--g)}
+.fm-img{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden}
+.fm-bg{position:absolute;inset:0;transition:transform .6s}.feat-main:hover .fm-bg{transform:scale(1.04)}
+.fm-body{padding:24px 28px 32px}
+.fm-kick{font-family:var(--M);font-size:8px;letter-spacing:4px;color:var(--g);text-transform:uppercase;margin-bottom:10px;display:block}
+.fm-t{font-family:var(--D);font-size:clamp(17px,2.5vw,36px);font-weight:700;font-style:italic;line-height:.9;color:var(--wh);margin-bottom:10px;transition:color .2s;text-transform:uppercase}
+.fm-meta{font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu);text-transform:uppercase}
+.feat-sm{background:var(--c1);padding:20px;cursor:pointer;transition:background .2s;display:flex;flex-direction:column;justify-content:center}
+.feat-sm:hover{background:var(--c2)}.feat-sm:hover .fs-t{color:var(--g)}
+.fs-k{font-family:var(--M);font-size:7.5px;letter-spacing:4px;color:var(--mu);text-transform:uppercase;margin-bottom:7px}
+.fs-t{font-family:var(--D);font-size:14px;font-weight:700;font-style:italic;color:var(--wh);margin-bottom:4px;transition:color .2s;text-transform:uppercase}
+.fs-a{font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--mu);text-transform:uppercase}
+
+/* ═══════════════ ROSTER GRID ═══════════════ */
+.roster-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--c5);border:1px solid var(--c5)}
+.ac{background:var(--c1);cursor:pointer;overflow:hidden;transition:background .2s;position:relative}
+.ac:hover{background:var(--c2)}
+.ac:hover .ac-name{color:var(--g)}
+.ac::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transition:transform .3s;transform-origin:left;box-shadow:0 0 8px rgba(57,255,126,.6)}
+.ac:hover::before{transform:scaleX(1)}
+.ac-top{padding:20px 17px 0;display:flex;align-items:flex-end;justify-content:space-between}
+.ac-ini{font-family:var(--D);font-size:52px;font-weight:700;font-style:italic;letter-spacing:-2px;color:var(--c3);line-height:1;text-transform:uppercase;transition:color .3s}
+.ac:hover .ac-ini{color:var(--c4)}
+.ac-genre{font-family:var(--M);font-size:6.5px;letter-spacing:2px;color:var(--mu);text-align:right;line-height:2.1;text-transform:uppercase}
+.ac-body{padding:5px 17px 0}
+.ac-name{font-family:var(--D);font-size:16px;font-weight:700;color:var(--wh);text-transform:uppercase;margin-bottom:6px;transition:all .2s;line-height:1.15;font-style:italic}
+.ac-bio{font-family:var(--B);font-size:11.5px;font-weight:400;line-height:1.65;color:var(--mi);margin-bottom:11px}
+.ac-rule{height:1px;background:var(--c4);margin-bottom:10px;position:relative}
+.ac-rule::after{content:'';position:absolute;left:0;top:0;height:100%;width:28%;background:var(--g);opacity:.5}
+.ac-tr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.02)}
+.ac-tr:last-child{border:none}
+.ac-tn{font-family:var(--M);font-size:7px;color:var(--c6);width:14px;flex-shrink:0}
+.ac-tt{flex:1;font-family:var(--B);font-size:11.5px;font-weight:500;color:var(--pa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-pb{width:20px;height:20px;background:transparent;border:1px solid var(--c5);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s;clip-path:polygon(0 0,calc(100% - 3px) 0,100% 3px,100% 100%,3px 100%,0 calc(100% - 3px))}
+.ac-pb svg{width:6px;height:6px;fill:var(--mu);margin-left:1px}
+.ac:hover .ac-pb{background:var(--g);border-color:var(--g)}.ac:hover .ac-pb svg{fill:var(--c0)}
+.ac-foot{padding:10px 17px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.3)}
+.ac-cta{font-family:var(--D);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:5px;transition:gap .22s;font-style:italic}
+.ac:hover .ac-cta{gap:10px}
+.ac-cnt{font-family:var(--M);font-size:7px;color:var(--mu)}
+
+/* ═══════════════ ARTIST PAGE ═══════════════ */
+.ap-hero{position:relative;overflow:hidden;min-height:56vh;display:flex;align-items:flex-end}
+.ap-bg{position:absolute;inset:0;z-index:0}
+.ap-bg-inner{position:absolute;inset:0}
+.ap-bg-grad{position:absolute;inset:0;background:linear-gradient(to top,var(--c0) 0%,rgba(4,4,6,.7) 60%,rgba(4,4,6,.3) 100%)}
+.ap-hero-content{position:relative;z-index:2;padding:56px;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ap-ini{font-family:var(--D);font-size:clamp(80px,15vw,200px);font-weight:700;font-style:italic;line-height:.8;letter-spacing:-4px;color:rgba(255,255,255,.04);position:absolute;top:24px;right:40px;z-index:1;text-transform:uppercase;pointer-events:none}
+.ap-info{z-index:2}
+.ap-back{font-family:var(--M);font-size:8px;letter-spacing:4px;color:var(--mu);text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;transition:color .2s}
+.ap-back:hover{color:var(--g)}
+.ap-back svg{width:12px;height:12px;fill:currentColor}
+.ap-genre-badge{font-family:var(--M);font-size:8px;letter-spacing:4px;text-transform:uppercase;padding:4px 12px;border:1px solid;margin-bottom:12px;display:inline-block}
+.ap-name{font-family:var(--D);font-size:clamp(40px,7vw,100px);font-weight:700;font-style:italic;line-height:.84;letter-spacing:-2px;color:var(--wh);text-transform:uppercase;margin-bottom:12px}
+.ap-label{font-family:var(--M);font-size:8px;letter-spacing:4px;color:var(--mu);text-transform:uppercase}
+.ap-stats{display:flex;gap:2px;z-index:2}
+.ap-stat{padding:16px 22px;background:rgba(8,8,11,.9);border:1px solid var(--ln);text-align:center}
+.ap-stat-n{font-family:var(--D);font-size:28px;font-weight:700;font-style:italic;color:var(--wh);display:block;line-height:1}
+.ap-stat-l{font-family:var(--M);font-size:7px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;margin-top:4px}
+
+/* Artist page content */
+.ap-body{display:grid;grid-template-columns:1fr 340px;gap:2px;background:var(--c5);border:1px solid var(--c5);margin-top:2px}
+.ap-main{background:var(--c1)}
+.ap-side{background:var(--c1)}
+
+/* Track list (artist page version) */
+.atr{display:flex;align-items:center;gap:0;border-bottom:1px solid rgba(255,255,255,.025);transition:background .12s}
+.atr:hover{background:rgba(255,255,255,.022)}
+.atr.now{background:var(--gg)}
+.atr.now .atr-title,.atr.now .atr-num{color:var(--g)}
+.atr-num{width:48px;text-align:center;font-family:var(--M);font-size:9px;color:var(--c6);padding:14px 0;flex-shrink:0}
+.atr-info{flex:1;padding:12px 8px 12px 0;min-width:0;cursor:pointer}
+.atr-title{font-family:var(--D);font-size:14px;font-weight:600;color:var(--wh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.atr-ft{font-family:var(--M);font-size:7.5px;color:var(--mu);margin-top:3px;letter-spacing:1px}
+.atr-dur{font-family:var(--M);font-size:9px;color:var(--mu);padding:0 10px;flex-shrink:0}
+.atr-acts{display:flex;align-items:center;gap:4px;padding-right:14px;flex-shrink:0}
+
+/* Sidebar sections */
+.ap-si-hd{padding:14px 18px;background:var(--c2);border-bottom:1px solid var(--ln);font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.ap-si-hd a{color:var(--g);text-decoration:none;font-size:7px;letter-spacing:2px}
+.ap-si-hd a:hover{opacity:.7}
+.ap-featured-tracks{padding:16px}
+.ap-feat-tr{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:2px;background:var(--c2);cursor:pointer;transition:background .12s}
+.ap-feat-tr:hover{background:var(--c3)}.ap-feat-tr:hover .ap-ft-name{color:var(--g)}
+.ap-ft-num{font-family:var(--M);font-size:7.5px;color:var(--mu);width:18px;flex-shrink:0;text-align:center}
+.ap-ft-name{font-family:var(--D);font-size:13px;font-weight:600;font-style:italic;color:var(--wh);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .12s}
+.ap-merch-grid{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ap-merch-item{background:var(--c2);padding:12px;cursor:pointer;transition:background .12s;position:relative}
+.ap-merch-item:hover{background:var(--c3)}
+.ap-merch-item:hover .ap-mi-name{color:var(--g)}
+.ap-mi-em{font-size:26px;display:block;margin-bottom:8px;text-align:center}
+.ap-mi-name{font-family:var(--D);font-size:12px;font-weight:600;font-style:italic;color:var(--wh);text-transform:uppercase;transition:color .12s;line-height:1.1;margin-bottom:4px}
+.ap-mi-price{font-family:var(--M);font-size:9px;color:var(--g);letter-spacing:1px}
+.ap-mi-add{position:absolute;bottom:10px;right:10px;width:24px;height:24px;background:var(--g);display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,calc(100% - 4px) 0,100% 4px,100% 100%,4px 100%,0 calc(100% - 4px));opacity:0;transition:opacity .18s}
+.ap-mi-add svg{width:10px;height:10px;fill:var(--c0)}
+.ap-merch-item:hover .ap-mi-add{opacity:1}
+.ap-collab-list{padding:14px}
+.ap-collab-row{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:2px;background:var(--c2);cursor:pointer;transition:background .12s}
+.ap-collab-row:hover{background:var(--c3)}.ap-collab-row:hover .ap-co-name{color:var(--g)}
+.ap-co-ini{font-family:var(--D);font-size:22px;font-weight:700;font-style:italic;color:var(--c5);width:36px;flex-shrink:0;text-transform:uppercase;line-height:1}
+.ap-co-info{flex:1}.ap-co-name{font-family:var(--D);font-size:13px;font-weight:600;font-style:italic;color:var(--wh);text-transform:uppercase;transition:color .12s}
+.ap-co-genre{font-family:var(--M);font-size:7px;color:var(--mu);letter-spacing:1px;margin-top:2px}
+.ap-co-arr{font-family:var(--D);font-size:12px;color:var(--g);font-style:italic}
+
+/* ═══════════════ MUSIC BROWSER ═══════════════ */
+.music-layout{display:grid;grid-template-columns:210px 1fr;gap:2px;background:var(--c5);border:1px solid var(--c5);min-height:560px}
+.music-side{background:var(--c1)}
+.ms-hd{padding:10px 14px;border-bottom:1px solid var(--ln);font-family:var(--M);font-size:7.5px;letter-spacing:4px;color:var(--mu);text-transform:uppercase}
+.mf{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.02);display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .12s}
+.mf:hover,.mf.on{background:var(--gg)}.mf.on .mf-n{color:var(--wh)}.mf.on .mf-c{background:var(--g);color:var(--c0)}
+.mf-n{font-family:var(--D);font-size:12.5px;font-weight:500;color:var(--mu);transition:color .12s}
+.mf-c{font-family:var(--M);font-size:7.5px;padding:2px 7px;background:var(--c3);color:var(--mu);transition:all .12s}
+.music-main{background:var(--c1);display:flex;flex-direction:column}
+.m-sbar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--c2);border-bottom:1px solid var(--ln);flex-wrap:wrap;gap:8px}
+.m-sbar-in{flex:1;display:flex;align-items:center;gap:9px;background:var(--c1);border:1px solid var(--c5);padding:0 12px;height:32px;min-width:200px;transition:border-color .2s}
+.m-sbar-in:focus-within{border-color:var(--g)}
+.m-sbar-in svg{width:12px;height:12px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0}
+.m-sbar-in input{flex:1;background:transparent;border:none;font-family:var(--D);font-size:12px;color:var(--wh);outline:none;font-style:italic}
+.m-sbar-in input::placeholder{color:var(--c6)}
+.t-ct{font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--mu);padding:3px 8px;background:var(--c3);white-space:nowrap}
+.tlist{flex:1;overflow-y:auto;max-height:500px}
+.tlist::-webkit-scrollbar{width:2px}
+.tr{display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.022);transition:background .12s}
+.tr:hover{background:rgba(255,255,255,.022)}.tr.now{background:var(--gg)}
+.tr.now .tr-title,.tr.now .tr-num{color:var(--g)}
+.tr-num{width:40px;text-align:center;font-family:var(--M);font-size:8.5px;color:var(--c6);padding:12px 0;flex-shrink:0}
+.tr-info{flex:1;padding:10px 8px 10px 0;min-width:0;cursor:pointer}
+.tr-title{font-family:var(--D);font-size:13px;font-weight:600;color:var(--wh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.tr-artist{font-family:var(--M);font-size:7.5px;color:var(--mu);margin-top:3px;letter-spacing:1px}
+.tr-dur{font-family:var(--M);font-size:8.5px;color:var(--mu);padding-right:8px;flex-shrink:0}
+.tr-acts{display:flex;align-items:center;gap:3px;padding-right:12px;flex-shrink:0}
+.trb{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--c4);background:transparent;cursor:pointer;color:var(--mu);transition:all .12s;flex-shrink:0}
+.trb:hover{border-color:var(--pa);color:var(--pa)}
+.trb.play:hover,.tr.now .trb.play{background:var(--g);border-color:var(--g);color:var(--c0)}
+.trb.dl:hover{border-color:var(--g);color:var(--g)}
+.trb svg{width:9px;height:9px;fill:currentColor}.trb.play svg{margin-left:1px}
+
+/* ═══════════════ SHOP / ECOMMERCE ═══════════════ */
+.sh-top-bar{display:flex;align-items:center;gap:12px;padding:0 0 26px;flex-wrap:wrap}
+.sh-tabs{display:flex;gap:2px;flex-wrap:wrap}
+.sc-t{padding:9px 16px;font-family:var(--D);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mu);background:var(--c2);border:none;cursor:pointer;transition:all .18s;font-style:italic}
+.sc-t:hover{color:var(--of);background:var(--c3)}.sc-t.on{background:var(--g);color:var(--c0)}
+.sh-sort{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sh-sort label{font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;white-space:nowrap}
+.sh-sort select{background:var(--c2);border:1px solid var(--c4);padding:6px 10px;font-family:var(--M);font-size:8px;color:var(--wh);outline:none;cursor:pointer;transition:border-color .2s}
+.sh-sort select:focus{border-color:var(--g)}
+.sh-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--c5);border:1px solid var(--c5)}
+.pc{background:var(--c1);overflow:hidden;transition:background .2s;position:relative;display:flex;flex-direction:column}
+.pc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transition:transform .3s;transform-origin:left;box-shadow:0 0 8px rgba(57,255,126,.5)}
+.pc:hover::after{transform:scaleX(1)}.pc:hover{background:var(--c2)}
+.pt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;overflow:hidden;cursor:pointer}
+.pt-bg{position:absolute;inset:0;transition:transform .5s}.pc:hover .pt-bg{transform:scale(1.06)}
+.pt-em{position:relative;z-index:1;transition:transform .3s}.pc:hover .pt-em{transform:scale(1.08)}
+.pbg{position:absolute;top:9px;left:9px;z-index:2;padding:3px 8px;font-family:var(--M);font-size:7px;letter-spacing:2px;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 4px) 0,100% 4px,100% 100%,4px 100%,0 calc(100% - 4px))}
+.bg{background:var(--g);color:var(--c0)}.bw{background:var(--wh);color:var(--c0)}.bd{background:var(--c4);border:1px solid var(--c5);color:var(--pa)}
+.pb{padding:13px 14px 16px;flex:1;display:flex;flex-direction:column}
+.p-brand{font-family:var(--M);font-size:7px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;margin-bottom:4px}
+.p-name{font-family:var(--D);font-size:16px;font-weight:700;font-style:italic;color:var(--wh);letter-spacing:-.2px;line-height:.95;margin-bottom:5px;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.pc:hover .p-name{color:var(--g)}
+.p-desc{font-family:var(--B);font-size:11.5px;font-weight:400;line-height:1.6;color:var(--mi);margin-bottom:11px;flex:1}
+.p-sizes{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:10px}
+.sz{padding:3px 8px;font-family:var(--M);font-size:7.5px;border:1px solid var(--c4);color:var(--mu);cursor:pointer;transition:all .13s;background:transparent}
+.sz:hover,.sz.on{border-color:var(--g);color:var(--g)}
+.p-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.p-price{font-family:var(--D);font-size:20px;font-weight:700;color:var(--wh);line-height:1}
+.p-price .curr{font-family:var(--M);font-size:8px;color:var(--mu);margin-right:1px}
+.p-add{display:flex;align-items:center;gap:5px;padding:8px 12px;font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--g);color:var(--c0);border:none;cursor:pointer;transition:all .18s;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));font-style:italic}
+.p-add:hover{background:var(--g2);transform:translateY(-1px)}
+.p-add svg{width:10px;height:10px;fill:currentColor}
+
+/* Ecommerce hero promo */
+.shop-hero{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--c5);border:1px solid var(--c5);margin-bottom:2px}
+.shop-hero-main{background:var(--c1);padding:40px;position:relative;overflow:hidden}
+.shop-hero-main::before{content:'STORE';position:absolute;right:-10px;bottom:-10px;font-family:var(--D);font-size:110px;font-weight:700;font-style:italic;color:rgba(57,255,126,.03);line-height:1;pointer-events:none}
+.shop-hero-tag{font-family:var(--M);font-size:8px;letter-spacing:4px;color:var(--g);text-transform:uppercase;margin-bottom:14px;display:block}
+.shop-hero-title{font-family:var(--D);font-size:clamp(28px,4vw,60px);font-weight:700;font-style:italic;text-transform:uppercase;line-height:.88;color:var(--wh);margin-bottom:16px}
+.shop-hero-title em{color:var(--g);font-style:normal}
+.shop-hero-desc{font-family:var(--B);font-size:14px;line-height:1.8;color:var(--mi);max-width:380px;margin-bottom:24px}
+.shop-hero-side{background:var(--c1);padding:28px;display:flex;flex-direction:column;gap:2px}
+.shop-stat{flex:1;background:var(--c2);padding:18px;display:flex;flex-direction:column;justify-content:center}
+.shop-stat-n{font-family:var(--D);font-size:32px;font-weight:700;font-style:italic;color:var(--wh);line-height:1}
+.shop-stat-n em{color:var(--g);font-style:normal}
+.shop-stat-l{font-family:var(--M);font-size:7.5px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;margin-top:5px}
+
+/* ═══════════════ CART DRAWER ═══════════════ */
+#cart-dr{position:fixed;top:0;right:-460px;bottom:0;width:460px;z-index:850;background:var(--c1);border-left:2px solid var(--g);transition:right .32s cubic-bezier(.25,.8,.25,1);display:flex;flex-direction:column;box-shadow:none}
+#cart-dr.open{right:0;box-shadow:-20px 0 70px rgba(0,0,0,.98)}
+.cov{position:fixed;inset:0;background:transparent;z-index:849;pointer-events:none;transition:background .3s}
+.cov.on{background:rgba(0,0,0,.87);pointer-events:all}
+.cd-hd{padding:14px 20px;border-bottom:1px solid var(--ln);background:var(--c2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.cd-title{font-family:var(--D);font-size:14px;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:2px;color:var(--wh);display:flex;align-items:center;gap:10px}
+.cd-title small{font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu);font-style:normal;font-weight:400}
+.cd-x{width:28px;height:28px;background:var(--c3);border:none;cursor:pointer;color:var(--pa);font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .18s;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px))}
+.cd-x:hover{background:var(--g);color:var(--c0)}
+.cd-items{flex:1;overflow-y:auto;padding:12px}
+.cd-items::-webkit-scrollbar{width:2px}
+.cd-nil{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px}
+.cd-nil-ic{font-size:34px;opacity:.2}
+.cd-nil-t{font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu);text-transform:uppercase}
+.cd-nil-s{font-family:var(--B);font-size:13px;color:var(--dim);margin-top:4px}
+.ci{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--ln);align-items:flex-start}
+.ci-th{width:52px;height:52px;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-family:var(--D);font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--wh);margin-bottom:2px;font-style:italic}
+.ci-meta{font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--mu);margin-bottom:7px}
+.ci-ctrl{display:flex;align-items:center;gap:6px}
+.ci-qb{width:22px;height:22px;background:var(--c3);border:none;cursor:pointer;color:var(--wh);font-size:12px;display:flex;align-items:center;justify-content:center;transition:background .12s}
+.ci-qb:hover{background:var(--c4)}
+.ci-qn{font-family:var(--M);font-size:11px;color:var(--wh);width:17px;text-align:center}
+.ci-rm{font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--g);cursor:pointer;margin-left:auto;text-transform:uppercase;transition:opacity .18s;border:none;background:none}
+.ci-rm:hover{opacity:.6}
+.ci-p{font-family:var(--D);font-size:14px;font-weight:700;color:var(--wh);flex-shrink:0}
+/* Cart promo banner */
+.cd-promo{padding:10px 14px;background:var(--gg);border:1px solid var(--gl);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.cd-promo-t{font-family:var(--M);font-size:8px;letter-spacing:2px;color:var(--g);text-transform:uppercase}
+.cd-promo-v{font-family:var(--D);font-size:22px;font-weight:700;font-style:italic;color:var(--g);margin-left:auto}
+.cd-ft{padding:14px 18px;border-top:1px solid var(--ln);background:var(--c2);flex-shrink:0}
+.cd-summary{margin-bottom:12px}
+.cd-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.cd-row-l{font-family:var(--M);font-size:8px;letter-spacing:2px;color:var(--mu);text-transform:uppercase}
+.cd-row-v{font-family:var(--M);font-size:9px;color:var(--of)}
+.cd-tot-row{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--ln)}
+.cd-tot-l{font-family:var(--M);font-size:9px;letter-spacing:3px;color:var(--mu);text-transform:uppercase}
+.cd-tot-v{font-family:var(--D);font-size:24px;font-weight:700;color:var(--wh)}
+.cd-tot-v .curr{font-family:var(--M);font-size:8px;color:var(--mu);margin-right:2px}
+.cd-ck{width:100%;margin-bottom:8px;padding:13px;font-family:var(--D);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-style:italic;color:var(--c0);background:var(--g);border:none;cursor:pointer;transition:all .2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.cd-ck:hover{background:var(--g2)}
+.cd-alt{display:flex;gap:8px;margin-bottom:8px}
+.cd-alt a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--mu);border:1px solid var(--c5);text-decoration:none;text-transform:uppercase;transition:all .18s}
+.cd-alt a:hover{border-color:var(--g);color:var(--g)}
+.cd-note{font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--mu);text-align:center}
+
+/* ═══════════════ RELEASES ═══════════════ */
+.rel-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--c5);border:1px solid var(--c5)}
+.rc{background:var(--c1);cursor:pointer;overflow:hidden;transition:background .2s}.rc:hover{background:var(--c2)}
+.rc-img{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;overflow:hidden}
+.rc-bg{position:absolute;inset:0;transition:transform .5s}.rc:hover .rc-bg{transform:scale(1.07)}
+.rc-em{position:relative;z-index:1;transition:transform .3s}.rc:hover .rc-em{transform:scale(1.1)}
+.rc-play{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:transparent;transition:background .3s}
+.rc:hover .rc-play{background:rgba(0,0,0,.6)}
+.rc-btn{width:42px;height:42px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));background:var(--g);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.65);transition:all .3s;box-shadow:0 0 20px rgba(57,255,126,.5)}
+.rc:hover .rc-btn{opacity:1;transform:scale(1)}
+.rc-btn svg{width:14px;height:14px;fill:var(--c0);margin-left:3px}
+.rc-body{padding:10px 13px 14px;border-top:1px solid var(--c4)}
+.rc-title{font-family:var(--D);font-size:14px;font-weight:700;font-style:italic;color:var(--wh);text-transform:uppercase;line-height:1.1}
+.rc-artist{font-family:var(--M);font-size:7.5px;letter-spacing:3px;color:var(--mu);margin-top:3px;text-transform:uppercase}
+
+/* ═══════════════ BOOKING ═══════════════ */
+.book-g{display:grid;grid-template-columns:1fr 1.75fr;gap:54px;align-items:start}
+.bi-h{font-family:var(--D);font-size:21px;font-weight:700;font-style:italic;color:var(--wh);text-transform:uppercase;margin-bottom:12px;line-height:1.1}
+.bi p{font-family:var(--B);font-size:14.5px;font-weight:400;line-height:1.85;color:var(--mi);margin-bottom:22px}
+.tier{padding:12px 15px;margin-bottom:2px;border-left:3px solid var(--c5);background:var(--c2);transition:border-color .2s}
+.tier:hover,.tier.ta{border-left-color:var(--g)}
+.tier-n{font-family:var(--D);font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--wh);letter-spacing:1px;margin-bottom:3px;font-style:italic}
+.tier-p{font-family:var(--M);font-size:8px;letter-spacing:2px;color:var(--g);text-transform:uppercase;margin-bottom:3px}
+.tier-d{font-family:var(--B);font-size:12.5px;line-height:1.5;color:var(--mi)}
+.bklinks{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.bkl{font-family:var(--M);font-size:8px;letter-spacing:2px;color:var(--mu);display:flex;align-items:center;gap:8px}
+.bkl a{color:var(--g);text-decoration:none}.bkl a:hover{opacity:.7}
+.bk-frm{background:var(--c1);border:1px solid var(--c4);padding:30px;border-top:3px solid var(--g)}
+.bf-h{font-family:var(--D);font-size:19px;font-weight:700;font-style:italic;text-transform:uppercase;color:var(--wh);margin-bottom:4px}
+.bf-s{font-family:var(--M);font-size:7.5px;letter-spacing:4px;color:var(--g);text-transform:uppercase;margin-bottom:20px}
+.fr{margin-bottom:13px}.fr2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
+.fl{font-family:var(--M);font-size:7.5px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;display:block;margin-bottom:6px}
+.fi,.fsel,.fta{width:100%;background:var(--c2);border:1px solid var(--c4);padding:10px 12px;font-family:var(--D);font-size:12.5px;color:var(--wh);outline:none;transition:border-color .2s;font-style:italic}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--g);box-shadow:0 0 0 1px rgba(57,255,126,.08)}
+.fi::placeholder,.fta::placeholder{color:var(--c6)}
+.fsel{cursor:pointer;appearance:none}.fsel option{background:var(--c2)}
+.fta{resize:vertical;min-height:86px;font-style:normal}
+.ach-g{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:6px}
+.ach{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--c2);border:1px solid var(--c4);cursor:pointer;transition:border-color .13s}
+.ach:hover{border-color:var(--c5)}.ach.on{border-color:var(--g);background:var(--gg)}
+.ach input{accent-color:var(--g);flex-shrink:0}
+.ach-n{font-family:var(--D);font-size:11.5px;font-weight:600;color:var(--wh);font-style:italic}
+.ach-g-t{font-family:var(--M);font-size:6.5px;letter-spacing:1px;color:var(--mu)}
+.bk-btn{width:100%;margin-top:16px;padding:13px;font-family:var(--D);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-style:italic;color:var(--c0);background:var(--g);border:none;cursor:pointer;transition:all .22s;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px))}
+.bk-btn:hover{background:var(--g2);box-shadow:0 8px 28px rgba(57,255,126,.28)}
+.bk-note{font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--mu);text-align:center;margin-top:7px}
+.bk-ok{display:none;text-align:center;padding:44px 20px}.bk-ok.on{display:block}
+.bk-ok-ic{font-size:38px;margin-bottom:12px}
+.bk-ok-t{font-family:var(--D);font-size:24px;font-weight:700;font-style:italic;text-transform:uppercase;color:var(--g);text-shadow:0 0 24px rgba(57,255,126,.4);margin-bottom:9px}
+.bk-ok-s{font-family:var(--B);font-size:14px;line-height:1.75;color:var(--mi);margin-bottom:18px}
+
+/* ═══════════════ PLAYER ═══════════════ */
+#player{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.97);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+#player.on{opacity:1;pointer-events:all}
+.pm-box{background:var(--c1);border:1px solid var(--la);width:100%;max-width:800px;border-top:3px solid var(--g);transform:scale(.95) translateY(16px);transition:transform .25s}
+#player.on .pm-box{transform:scale(1) translateY(0)}
+.pm-hd{padding:11px 17px;border-bottom:1px solid var(--ln);background:var(--c2);display:flex;align-items:center;justify-content:space-between}
+.pm-live{font-family:var(--M);font-size:7.5px;letter-spacing:3px;color:var(--g);display:flex;align-items:center;gap:7px;text-transform:uppercase}
+.pm-live::before{content:'';width:6px;height:6px;background:var(--g);box-shadow:0 0 8px var(--g);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+.pm-title{font-family:var(--D);font-size:17px;font-weight:700;font-style:italic;color:var(--wh);text-transform:uppercase}
+.pm-artist{font-family:var(--M);font-size:7.5px;color:var(--mu);letter-spacing:2px;margin-top:2px}
+.pm-x{width:28px;height:28px;clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));background:var(--c3);border:none;cursor:pointer;color:var(--pa);font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.pm-x:hover{background:var(--g);color:var(--c0)}
+.pm-vid{position:relative;padding-bottom:56.25%;background:#000}
+.pm-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.pm-ft{padding:10px 17px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pm-nav{display:flex;gap:2px}
+.pnb{width:32px;height:32px;background:var(--c2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s}
+.pnb:hover{background:var(--c3)}.pnb svg{width:13px;height:13px;fill:var(--mu)}
+
+/* ═══════════════ TOAST ═══════════════ */
+#toast{position:fixed;bottom:22px;right:22px;z-index:1100;transform:translateY(56px);opacity:0;transition:all .28s;pointer-events:none}
+#toast.on{transform:translateY(0);opacity:1}
+.t-in{display:flex;align-items:center;gap:8px;padding:9px 15px;background:var(--c2);border:1px solid var(--la);border-left:3px solid var(--g);box-shadow:0 8px 32px rgba(0,0,0,.9)}
+.t-ic{font-size:13px}.t-msg{font-family:var(--D);font-size:12px;font-weight:600;font-style:italic;text-transform:uppercase;letter-spacing:1.5px;color:var(--wh)}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{background:var(--c1);border-top:3px solid var(--g);padding:58px 52px 24px;position:relative;z-index:1}
+.ft-in{max-width:1300px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:42px;margin-bottom:38px;padding-bottom:38px;border-bottom:1px solid var(--ln)}
+.ft-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ft-logo{width:34px;height:34px;background:var(--gg);border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
+.ft-logo img{height:20px;width:auto;filter:invert(1) sepia(1) saturate(8) hue-rotate(90deg) brightness(1.1)}
+.ft-bname{font-family:var(--D);font-size:12px;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:1.5px;color:var(--wh);line-height:1}
+.ft-bname span{display:block;font-family:var(--M);font-size:6.5px;letter-spacing:5px;color:var(--g);margin-top:4px;font-style:normal;font-weight:400;text-transform:uppercase}
+.ft-desc{font-family:var(--B);font-size:13px;line-height:1.85;color:var(--mu)}
+.ft-ch{font-family:var(--M);font-size:7px;letter-spacing:4px;color:var(--mu);text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--ln)}
+.ft-ls{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ft-ls a{font-family:var(--B);font-size:13px;color:var(--mu);text-decoration:none;cursor:pointer;transition:color .15s}
+.ft-ls a:hover{color:var(--wh)}
+.ft-btm{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ft-copy{font-family:var(--M);font-size:7.5px;letter-spacing:2px;color:var(--mu)}
+.ft-copy em{color:var(--g);font-style:normal}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:1280px){.W{padding:0 32px}.roster-g{grid-template-columns:repeat(3,1fr)}.sh-g{grid-template-columns:repeat(3,1fr)}.ft-top{grid-template-columns:1.8fr 1fr 1fr;gap:28px}.ft-top>div:last-child{display:none}}
+@media(max-width:1024px){
+  #home-hero{grid-template-columns:1fr}.hr-wrap{display:none}
+  .n-sw{display:none}
+  .roster-g{grid-template-columns:repeat(2,1fr)}.rel-g{grid-template-columns:repeat(3,1fr)}.sh-g{grid-template-columns:repeat(2,1fr)}
+  .feat-g{grid-template-columns:1fr}.feat-main{grid-row:auto}
+  .book-g{grid-template-columns:1fr;gap:28px}.ap-body{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr;gap:24px}.ft-top>div:last-child{display:block}
+  .W{padding:0 28px}.ap-hero-content{padding:36px}
+  .shop-hero{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .n-links{display:none}.n-ham{display:flex}.n-yt{display:none}
+  #nav{padding:0 14px;gap:7px}
+  .roster-g{grid-template-columns:repeat(2,1fr)}.sh-g{grid-template-columns:repeat(2,1fr)}.rel-g{grid-template-columns:repeat(2,1fr)}
+  .music-layout{grid-template-columns:1fr}.music-side{display:none}
+  .W{padding:0 16px}.S{padding:60px 0}
+  .hl-wrap{padding:52px 20px 44px}
+  footer{padding:44px 16px 20px}
+  .ft-top{grid-template-columns:1fr 1fr;gap:20px}
+  .fr2{grid-template-columns:1fr}.ach-g{grid-template-columns:1fr}
+  #cart-dr{width:100%;right:-100%}.ap-stats{flex-wrap:wrap}
+  .h-h1{font-size:clamp(44px,13vw,90px)}
+  .ap-hero-content{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .roster-g{grid-template-columns:1fr}.sh-g{grid-template-columns:1fr}.rel-g{grid-template-columns:1fr 1fr}
+  .ft-top{grid-template-columns:1fr}.h-cta{flex-direction:column}
+  .h-cta .btn{width:100%;justify-content:center}
+  .sh-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .sh{flex-direction:column;align-items:flex-start;gap:10px}
+  .shop-hero-title{font-size:clamp(24px,8vw,44px)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <div class="n-brand" onclick="go('home')">
+    <div class="n-logo"><img src="data:image/jpeg;base64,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" alt="CS"></div>
+    <div class="n-name">Carbon Shades<span>Entertainment · NBI 🇰🇪</span></div>
+  </div>
+  <div class="n-sw">
+    <div class="n-si-wrap">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="gQ" type="text" placeholder="Search tracks, artists, merch…" autocomplete="off" spellcheck="false">
+      <span class="n-kbd">⌘K</span>
+      <span class="n-clr-btn" id="nClr" onclick="clrGS()">✕</span>
+    </div>
+    <div id="srD"></div>
+  </div>
+  <div class="n-links">
+    <button class="nl on" onclick="go('home')">Home</button>
+    <button class="nl" onclick="go('roster')">Artists</button>
+    <button class="nl" onclick="go('music')">Music</button>
+    <button class="nl" onclick="go('shop')">Shop</button>
+    <button class="nl" onclick="go('releases')">Releases</button>
+    <button class="nl" onclick="go('booking')">Book</button>
+  </div>
+  <div class="n-right">
+    <a class="n-yt" href="https://www.youtube.com/@CARBONSHADESENTERTAINMENT" target="_blank"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+    <button class="n-cart" onclick="toggleCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Shop <span class="cbadge" id="cbadge">0</span>
+    </button>
+    <button class="n-ham" id="hamBtn" onclick="toggleMob()"><div class="hl"></div><div class="hl"></div><div class="hl"></div></button>
+  </div>
+</nav>
+
+<!-- ═══════════ MOBILE NAV ═══════════ -->
+<div id="mob-nav">
+  <div class="mob-search-box">
+    <div class="mob-si">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="mobQ" type="text" placeholder="Search everything…" autocomplete="off">
+    </div>
+  </div>
+  <div id="mobSrD"></div>
+  <div class="mob-links">
+    <button class="mob-nl on" onclick="mobGo('home')">Home<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <button class="mob-nl" onclick="mobGo('roster')">Artists<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <button class="mob-nl" onclick="mobGo('music')">Music<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <button class="mob-nl" onclick="mobGo('shop')">Shop<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <button class="mob-nl" onclick="mobGo('releases')">Releases<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <button class="mob-nl" onclick="mobGo('booking')">Book<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="mob-socials">
+    <a class="mob-yt" href="https://www.youtube.com/@CARBONSHADESENTERTAINMENT" target="_blank"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/></svg>YouTube</a>
+    <a class="mob-ig" href="https://www.instagram.com/carbon_shades/" target="_blank"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>@carbon_shades</a>
+    <button class="mob-ig" onclick="toggleCart();toggleMob()">🛒 View Cart (<span id="mobCC">0</span> items)</button>
+  </div>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="home" class="pg on">
+  <section id="home-hero">
+    <div class="hl-wrap">
+      <div class="h-eyebrow"><div class="h-pip"></div><span>Nairobi Underground · Est. 2015 · Kenya 🇰🇪</span></div>
+      <div class="h-badge"><img src="data:image/jpeg;base64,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" alt="Carbon Shades"></div>
+      <h1 class="h-h1">Carbon<br><span class="ga">Shades</span><span class="go">Entertainment</span></h1>
+      <p class="h-desc"><strong>7 artists. 76+ tracks.</strong> The sound of Nairobi's underground — conscious hip-hop, shrap, R&amp;B and beyond. No compromises. No shortcuts.</p>
+      <div class="h-cta">
+        <button class="btn btn-g" onclick="go('music')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Browse Music</button>
+        <button class="btn btn-ol" onclick="go('roster')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Artists</button>
+        <button class="btn btn-ol" onclick="go('shop')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>Shop</button>
+      </div>
+    </div>
+    <div class="hr-wrap">
+      <div class="h-stats">
+        <div class="hsc"><span class="hsc-n">76<sup>+</sup></span><span class="hsc-l">Tracks</span></div>
+        <div class="hsc"><span class="hsc-n" style="color:var(--g)">7</span><span class="hsc-l">Artists</span></div>
+        <div class="hsc"><span class="hsc-n">8.3<sup>K</sup></span><span class="hsc-l">Instagram</span></div>
+        <div class="hsc"><span class="hsc-n" style="font-size:34px;font-style:italic">NBI</span><span class="hsc-l">Based In</span></div>
+      </div>
+      <div class="h-tags"><div class="htag">Hip-Hop</div><div class="htag">Shrap</div><div class="htag">Conscious</div><div class="htag">R&amp;B</div><div class="htag">Trap</div><div class="htag">Kenya 🇰🇪</div></div>
+    </div>
+  </section>
+  <div class="ticker"><div class="tick-inner" id="tickerEl"></div></div>
+  <div class="S"><div class="W">
+    <div class="sh"><div><div class="sh-title">Latest <em>Drops</em></div></div><button class="sh-more" onclick="go('releases')">All Releases <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+    <div class="feat-g" id="homeFeat"></div>
+  </div></div>
+  <div class="S Sdark"><div class="W">
+    <div class="sh"><div><div class="sh-title">The <em>Roster</em></div><span class="sh-sub">7 Artists · Nairobi, Kenya</span></div><button class="sh-more" onclick="go('roster')">Full Roster <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+    <div class="roster-g" id="homeRoster"></div>
+  </div></div>
+  <div class="S"><div class="W">
+    <div class="sh"><div><div class="sh-title">CS <em>Store</em></div><span class="sh-sub">Merch · Digital Tracks</span></div><button class="sh-more" onclick="go('shop')">Full Store <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+    <div class="sh-g" id="homeShop"></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ ROSTER ═══════════ -->
+<div id="roster" class="pg">
+  <div class="S"><div class="W">
+    <div class="sh"><div><div class="sh-title">The <em>Roster</em></div><span class="sh-sub">7 Signed Artists · Nairobi 🇰🇪</span></div><button class="btn btn-ol" onclick="go('booking')">Book an Artist</button></div>
+    <div class="roster-g" id="fullRoster"></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ ARTIST PAGES (7) ═══════════ -->
+<div id="artist-neo" class="pg"><div id="artist-neo-inner"></div></div>
+<div id="artist-jaymo" class="pg"><div id="artist-jaymo-inner"></div></div>
+<div id="artist-horoskop" class="pg"><div id="artist-horoskop-inner"></div></div>
+<div id="artist-gt" class="pg"><div id="artist-gt-inner"></div></div>
+<div id="artist-sabali" class="pg"><div id="artist-sabali-inner"></div></div>
+<div id="artist-theking" class="pg"><div id="artist-theking-inner"></div></div>
+<div id="artist-rebellion" class="pg"><div id="artist-rebellion-inner"></div></div>
+
+<!-- ═══════════ MUSIC ═══════════ -->
+<div id="music" class="pg">
+  <div class="S"><div class="W">
+    <div class="sh"><div><div class="sh-title">76<em>+</em> Tracks</div><span class="sh-sub">Stream · Download · Browse</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank" class="btn btn-ol btn-sm"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Mdundo</a>
+        <a href="https://www.youtube.com/@CARBONSHADESENTERTAINMENT" target="_blank" class="btn btn-yt btn-sm"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+      </div>
+    </div>
+    <div class="music-layout">
+      <div class="music-side"><div class="ms-hd">Filter by Artist</div><div id="mFilters"></div></div>
+      <div class="music-main">
+        <div class="m-sbar">
+          <div class="m-sbar-in">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="mSearch" type="text" placeholder="Search tracks…">
+          </div>
+          <span class="t-ct" id="trackCt">76 tracks</span>
+        </div>
+        <div class="tlist" id="tList"></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════ SHOP ═══════════ -->
+<div id="shop" class="pg">
+  <div class="S"><div class="W">
+    <div class="sh"><div><div class="sh-title">CSE <em>Store</em></div><span class="sh-sub">Official Merch · CS Prints · Digital Tracks</span></div>
+      <a href="https://www.instagram.com/csprints_clothing/" target="_blank" class="btn btn-ol btn-sm">@csprints_clothing</a>
+    </div>
+    <div class="shop-hero">
+      <div class="shop-hero-main">
+        <span class="shop-hero-tag">// Official Store · CS Prints</span>
+        <div class="shop-hero-title">Wear the <em>Movement</em></div>
+        <p class="shop-hero-desc">Premium streetwear from Nairobi's underground. Every purchase supports the artists directly.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-g" onclick="filterShop('tshirts')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Shop Tees</button>
+          <button class="btn btn-ol" onclick="filterShop('hoodies')">Hoodies</button>
+          <button class="btn btn-ol" onclick="filterShop('tracks')">Digital Tracks</button>
+        </div>
+      </div>
+      <div class="shop-hero-side">
+        <div class="shop-stat"><div class="shop-stat-n">12<em>+</em></div><div class="shop-stat-l">Products Available</div></div>
+        <div class="shop-stat"><div class="shop-stat-n" style="color:var(--g)">Free</div><div class="shop-stat-l">Nairobi Delivery</div></div>
+        <div class="shop-stat"><div class="shop-stat-n">M-Pesa<em> ✓</em></div><div class="shop-stat-l">Payment Accepted</div></div>
+      </div>
+    </div>
+    <div class="sh-top-bar">
+      <div class="sh-tabs" id="shopTabs"></div>
+      <div class="sh-sort">
+        <label>Sort</label>
+        <select id="shopSort" onchange="buildShopGrid()">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low–High</option>
+          <option value="price-desc">Price: High–Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="sh-g" id="shopGrid"></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ RELEASES ═══════════ -->
+<div id="releases" class="pg">
+  <div class="S"><div class="W">
+    <div class="sh"><div><div class="sh-title">Featured <em>Releases</em></div></div>
+      <a href="https://www.youtube.com/@CARBONSHADESENTERTAINMENT/videos" target="_blank" class="btn btn-yt btn-sm"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+    </div>
+    <div class="rel-g" id="relGrid"></div>
+    <div style="margin-top:2px;background:var(--c1);border:1px solid var(--la);padding:clamp(26px,5vw,60px);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--M);font-size:8.5px;letter-spacing:5px;color:var(--g);text-transform:uppercase;margin-bottom:13px">// YouTube Channel</div>
+        <div style="font-family:var(--D);font-size:clamp(28px,5vw,60px);font-weight:700;font-style:italic;line-height:.88;color:var(--wh);margin-bottom:16px;text-transform:uppercase">Watch the <span style="color:var(--g)">Movement</span></div>
+        <p style="font-family:var(--B);font-size:14px;line-height:1.8;color:var(--mi);max-width:380px;margin-bottom:22px">Music videos, audio drops, live sessions on the official Carbon Shades Entertainment YouTube channel.</p>
+        <a href="https://www.youtube.com/@CARBONSHADESENTERTAINMENT" target="_blank" class="btn btn-yt"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>@CARBONSHADESENTERTAINMENT</a>
+      </div>
+      <div style="position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <div style="position:absolute;inset:0;background:var(--c2);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));border:1px solid var(--la)"></div>
+        <img src="data:image/jpeg;base64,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" style="width:90px;height:auto;filter:invert(1) sepia(1) saturate(8) hue-rotate(90deg) brightness(1.1);opacity:.9;position:relative;z-index:1" alt="CS">
+        <div style="position:absolute;inset:-14px;border:1px solid rgba(57,255,126,.18);border-radius:50%;animation:spin 20s linear infinite"></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════ BOOKING ═══════════ -->
+<div id="booking" class="pg">
+  <div class="S"><div class="W">
+    <div class="sh"><div><div class="sh-title">Book an <em>Artist</em></div><span class="sh-sub">7 Artists Available · All Kenya</span></div></div>
+    <div class="book-g">
+      <div>
+        <div class="bi-h">What We Offer</div>
+        <p>From intimate club nights to festival stages — authentic Nairobi Hip-Hop for every occasion.</p>
+        <div class="tier ta"><div class="tier-n">Club Night / Private</div><div class="tier-p">From KSh 25,000</div><div class="tier-d">Single artist · Up to 2hrs · Sound check included</div></div>
+        <div class="tier"><div class="tier-n">Concert / Festival</div><div class="tier-p">From KSh 80,000</div><div class="tier-d">Full slot · Technical rider · Multi-artist available</div></div>
+        <div class="tier"><div class="tier-n">Corporate / Brand</div><div class="tier-p">From KSh 50,000</div><div class="tier-d">Custom set · Brand integration · Professional</div></div>
+        <div class="tier"><div class="tier-n">Studio Collab / Feature</div><div class="tier-p">Contact for pricing</div><div class="tier-d">Feature verse · Production · Custom packages</div></div>
+        <div class="bklinks">
+          <div class="bkl">📧 <a href="/cdn-cgi/l/email-protection#24464b4b4f4d4a435764474556464b4a574c454041570a474b0a4f41"><span class="__cf_email__" data-cfemail="2d4f42424644434a5e6d4e4c5f4f42435e454c49485e034e42034648">[email&#160;protected]</span></a></div>
+          <div class="bkl">📸 <a href="https://www.instagram.com/carbon_shades/" target="_blank">@carbon_shades on Instagram</a></div>
+          <div class="bkl">⚡ DM on Instagram for fastest response</div>
+        </div>
+      </div>
+      <div class="bk-frm">
+        <div id="bfInner">
+          <div class="bf-h">Booking Request</div>
+          <div class="bf-s">// Response within 24 hours</div>
+          <div class="fr2"><div><label class="fl">Name *</label><input class="fi" id="bfName" placeholder="Full name"></div><div><label class="fl">Phone / WhatsApp *</label><input class="fi" id="bfPhone" type="tel" placeholder="+254 7XX XXX XXX"></div></div>
+          <div class="fr"><label class="fl">Email *</label><input class="fi" id="bfEmail" type="email" placeholder="your@email.com"></div>
+          <div class="fr2"><div><label class="fl">Event Type *</label><select class="fsel" id="bfType"><option value="">Select…</option><option>Club Night</option><option>Private Party</option><option>Concert</option><option>Festival</option><option>Corporate</option><option>Brand Activation</option><option>Collab / Feature</option><option>Other</option></select></div><div><label class="fl">Date *</label><input class="fi" id="bfDate" type="date" style="color-scheme:dark"></div></div>
+          <div class="fr2"><div><label class="fl">Venue / Location *</label><input class="fi" id="bfVenue" placeholder="Venue &amp; city"></div><div><label class="fl">Budget</label><select class="fsel" id="bfBudget"><option value="">Select…</option><option>Under KSh 30K</option><option>KSh 30–60K</option><option>KSh 60–100K</option><option>KSh 100–200K</option><option>Over KSh 200K</option></select></div></div>
+          <div class="fr"><label class="fl">Artists Requested</label><div class="ach-g" id="achGrid"></div></div>
+          <div class="fr"><label class="fl">Details</label><textarea class="fta" id="bfMsg" placeholder="Event details, attendance, requirements…"></textarea></div>
+          <button class="bk-btn" onclick="submitBooking()">Send Booking Request →</button>
+          <p class="bk-note">Deposit required to confirm · Subject to availability</p>
+        </div>
+        <div class="bk-ok" id="bfOk">
+          <div class="bk-ok-ic">✅</div>
+          <div class="bk-ok-t">Request Sent!</div>
+          <p class="bk-ok-s">We'll respond within 24 hours.<br>DM <strong>@carbon_shades</strong> for faster response.</p>
+          <button class="btn btn-g" style="margin:0 auto" onclick="resetBook()">Send Another</button>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════ OVERLAYS ═══════════ -->
+<div class="cov" id="cov" onclick="toggleCart()"></div>
+
+<!-- CART DRAWER -->
+<div id="cart-dr">
+  <div class="cd-hd">
+    <div class="cd-title">Cart <small id="cdCount">0 items</small></div>
+    <button class="cd-x" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cd-items" id="cdItems"></div>
+  <div class="cd-ft">
+    <div class="cd-summary">
+      <div class="cd-row"><span class="cd-row-l">Subtotal</span><span class="cd-row-v">KSh <span id="cdSub">0</span></span></div>
+      <div class="cd-row"><span class="cd-row-l">Delivery</span><span class="cd-row-v" style="color:var(--g)">Nairobi Free · Outside KSh 300</span></div>
+    </div>
+    <div class="cd-tot-row"><span class="cd-tot-l">Total</span><div class="cd-tot-v"><span class="curr">KSh </span><span id="cdTotal">0</span></div></div>
+    <button class="cd-ck" style="margin-top:12px" onclick="checkout()">Checkout via M-Pesa / Card →</button>
+    <div class="cd-alt">
+      <a href="https://www.instagram.com/csprints_clothing/" target="_blank">📸 DM @csprints_clothing</a>
+      <a href="/cdn-cgi/l/email-protection#a7d4cfc8d7e7c4c6d5c5c8c9d4cfc6c3c2d489c4c889ccc2">📧 Email Order</a>
+    </div>
+    <p class="cd-note">🔒 Secure · M-Pesa · Visa · Mastercard · PayPal</p>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<div id="player" onclick="bgPM(event)">
+  <div class="pm-box">
+    <div class="pm-hd">
+      <div><div class="pm-live">Now Playing</div><div class="pm-title" id="pmT">—</div><div class="pm-artist" id="pmAr">Carbon Shades Entertainment</div></div>
+      <button class="pm-x" onclick="closePM()">✕</button>
+    </div>
+    <div class="pm-vid"><div id="ytFrame"></div></div>
+    <div class="pm-ft">
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <a id="pmYT" href="#" target="_blank" class="btn btn-yt btn-sm"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+        <a id="pmDL" href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank" class="btn btn-ol btn-sm"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Download</a>
+      </div>
+      <div class="pm-nav">
+        <button class="pnb" onclick="adjTrack(-1)"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button class="pnb" onclick="adjTrack(1)"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6h2v12h-2z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"><div class="t-in"><span class="t-ic" id="tIc">✓</span><span class="t-msg" id="tMsg">Done</span></div></div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="ft-in">
+    <div class="ft-top">
+      <div>
+        <div class="ft-brand"><div class="ft-logo"><img src="data:image/jpeg;base64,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" alt="CS"></div><div class="ft-bname">Carbon Shades<span>Entertainment · Nairobi</span></div></div>
+        <p class="ft-desc">Nairobi-born. Kenya-proud.<br>7 artists · 76+ tracks.<br>In the dream we trust. 🇰🇪<br><br>Merch: @csprints_clothing</p>
+      </div>
+      <div><div class="ft-ch">Artists</div><ul class="ft-ls"><li><a onclick="openArtistPage('neo')">Neo</a></li><li><a onclick="openArtistPage('jaymo')">JayMo King Kallullu</a></li><li><a onclick="openArtistPage('horoskop')">Horoskop</a></li><li><a onclick="openArtistPage('gt')">G.T</a></li><li><a onclick="openArtistPage('sabali')">Sabali</a></li><li><a onclick="openArtistPage('theking')">The King</a></li><li><a onclick="openArtistPage('rebellion')">Da Rebel-lion</a></li></ul></div>
+      <div><div class="ft-ch">Navigate</div><ul class="ft-ls"><li><a onclick="go('home')">Home</a></li><li><a onclick="go('music')">Music</a></li><li><a onclick="go('shop')">Shop</a></li><li><a onclick="go('releases')">Releases</a></li><li><a onclick="go('booking')">Book</a></li></ul></div>
+      <div><div class="ft-ch">Links</div><ul class="ft-ls"><li><a href="https://www.youtube.com/@CARBONSHADESENTERTAINMENT" target="_blank">YouTube</a></li><li><a href="https://www.instagram.com/carbon_shades/" target="_blank">@carbon_shades</a></li><li><a href="https://www.instagram.com/csprints_clothing/" target="_blank">@csprints_clothing</a></li><li><a href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank">Mdundo</a></li></ul></div>
+    </div>
+    <div class="ft-btm">
+      <span class="ft-copy">© 2026 <em>Carbon Shades Entertainment</em> — All Rights Reserved</span>
+      <span class="ft-copy">Nairobi, Kenya 🇰🇪 // In The Dream We Trust</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ═══════════ DATA ═══════════ */
+const ytIDs={Safari:'E02429ypvd8'};
+const artistColors={
+  neo:      {accent:'#39ff7e',bg:'rgba(57,255,126,.06)',grad:'linear-gradient(135deg,#050a07,#071a0e)'},
+  jaymo:    {accent:'#00c8ff',bg:'rgba(0,200,255,.06)',grad:'linear-gradient(135deg,#050810,#071522)'},
+  horoskop: {accent:'#ff7c2a',bg:'rgba(255,124,42,.06)',grad:'linear-gradient(135deg,#0a0704,#1a0c04)'},
+  gt:       {accent:'#ff2a5e',bg:'rgba(255,42,94,.06)',grad:'linear-gradient(135deg,#0a0305,#1a0408)'},
+  sabali:   {accent:'#c864ff',bg:'rgba(200,100,255,.06)',grad:'linear-gradient(135deg,#080510,#12071e)'},
+  theking:  {accent:'#ffd700',bg:'rgba(255,215,0,.06)',grad:'linear-gradient(135deg,#0a0900,#1a1600)'},
+  rebellion:{accent:'#ff4444',bg:'rgba(255,68,68,.06)',grad:'linear-gradient(135deg,#0a0302,#1a0504)'}
+};
+const artists=[
+  {id:'neo',ini:'N',name:'Neo',genre:'Hip-Hop · Conscious',bio:"Neo is the lyrical cornerstone of Carbon Shades Entertainment. His versatile wordplay fuses Swahili and English into introspective street anthems. From '24 Hrs in Hell' to 'Heroes Day', his catalogue spans pain, survival, and hope. Neo's pen is both weapon and journal — unafraid, unflinching.",tracks:[{t:'24 Hrs in Hell',ft:'',dur:'3:44'},{t:"If I Don't Die Young",ft:'',dur:'2:31'},{t:'To the World',ft:'',dur:'2:27'},{t:'Gone with the Wind',ft:'',dur:'3:29'},{t:'Heroes Day',ft:'',dur:'3:20'},{t:'Pain',ft:'',dur:'2:45'},{t:'Dot Com',ft:'',dur:'3:30'},{t:'Just a Story',ft:'',dur:'3:20'},{t:'Never Change',ft:'',dur:'4:13'},{t:'A.R',ft:'',dur:'4:29'}],merch:['p1','p4','tr2'],collabs:['jaymo','horoskop','sabali']},
+  {id:'jaymo',ini:'JK',name:'JayMo King Kallullu',genre:'Shrap · Hip-Hop',bio:"JayMo King Kallullu carries a mission in every bar. His breakout 'Safari' — a declaration of perseverance for Black Kings and Queens — established him as Carbon Shades' most explosive voice. His Shrap delivery and powerful lyricism set him apart.",tracks:[{t:'Safari',ft:'ft. Neo, Horoskop & Da Rebel-lion',dur:'5:19'},{t:'Kioo Cha Jamii',ft:'',dur:'3:20'},{t:'Maamuzi',ft:'ft. Neo & Horoskop',dur:'3:20'}],merch:['p3'],collabs:['neo','horoskop','rebellion']},
+  {id:'horoskop',ini:'HK',name:'Horoskop',genre:'Hip-Hop · Rap',bio:"Horoskop is the collaborative engine of Carbon Shades. His work on 'Blues', 'By Any Means' and 'My Life' with Neo demonstrates remarkable versatility across moods and tempos. A student of the game and a master of his craft.",tracks:[{t:'Blues',ft:'ft. Neo',dur:'3:48'},{t:'By Any Means',ft:'ft. Neo',dur:'2:56'},{t:'My Life',ft:'ft. Neo',dur:'3:14'},{t:'Amka',ft:'',dur:'3:57'}],merch:['p5'],collabs:['neo','jaymo']},
+  {id:'gt',ini:'GT',name:'G.T',genre:'Hip-Hop · Street',bio:"G.T brings uncut Nairobi street perspective. Raw trap energy, gang-coded slang, and unflinching street narratives alongside Cutter, Twisted and Yung Bmr. The streets of Nairobi flow through every verse.",tracks:[{t:'Criminal',ft:'ft. Cutter & Twisted',dur:'3:20'},{t:'Star',ft:'ft. Twisted',dur:'3:58'},{t:'Sepa',ft:'ft. Cutter & Yung Bmr',dur:'3:46'},{t:'Tmejipin',ft:'ft. Cutter',dur:'2:32'},{t:'Untamed',ft:'ft. Cutter & Yung Bmr',dur:'3:27'}],merch:['p7','p8'],collabs:['theking']},
+  {id:'sabali',ini:'SB',name:'Sabali',genre:'R&B · Afro-Soul',bio:"Sabali brings melody and warmth to a hard-edged roster. His Afro-Soul delivery on 'Where Did You Go?' and 'Survival' expands the Carbon Shades sonic universe into tender, melodic spaces. The emotional depth of the label.",tracks:[{t:'Where Did You Go?',ft:'ft. Neo',dur:'3:36'},{t:'Survival',ft:'ft. Neo',dur:'3:24'}],merch:['p2'],collabs:['neo']},
+  {id:'theking',ini:'TK',name:'The King',genre:'Hip-Hop · Trap',bio:"The King lives up to the name. 'Fire', 'Kama Hupigi Kofi', 'Trapping' and 'Out West' combine commanding delivery with rhythmic precision. Authority in every syllable, power in every beat.",tracks:[{t:'Fire',ft:'',dur:'3:41'},{t:'Kama Hupigi Kofi',ft:'',dur:'3:30'},{t:'Taratibu',ft:'',dur:'3:30'},{t:'Out West',ft:'',dur:'2:55'},{t:'Trapping',ft:'',dur:'4:10'},{t:'Back to Back',ft:'',dur:'2:50'}],merch:['p5','p6'],collabs:['gt']},
+  {id:'rebellion',ini:'DR',name:'Da Rebel-lion',genre:'Hip-Hop · Conscious',bio:"Da Rebel-lion embodies the militant creative spirit at the heart of Carbon Shades. Socially aware lyricism on 'Safari' amplifies the label's core commitment to truth and justice. The conscience of the collective.",tracks:[{t:'Safari',ft:'ft. JayMo, Neo & Horoskop',dur:'5:19'},{t:'Pita Nao',ft:'ft. Carbon Shades Ent.',dur:'3:10'}],merch:['p1'],collabs:['jaymo','neo']}
+];
+const catalogue=[
+  {t:'Intro',a:'Carbon Shades Ent.',dur:'2:35'},{t:'Kamwape',a:'Carbon Shades Ent.',dur:'4:13'},{t:'Changes',a:'Carbon Shades Ent.',dur:'3:19'},{t:'Inanibamba',a:'Carbon Shades Ent.',dur:'3:35'},{t:'Grow Up',a:'Carbon Shades Ent.',dur:'3:54'},{t:'Kenyan Girl',a:'Carbon Shades Ent.',dur:'3:32'},{t:'Nduthi Gang',a:'Carbon Shades Ent.',dur:'2:46'},{t:'Negus Side',a:'Carbon Shades Ent.',dur:'4:00'},{t:'Chapa',a:'Carbon Shades Ent.',dur:'4:11'},{t:'Safari',a:'JayMo King Kallullu',dur:'5:19'},{t:'Amazing Neo!',a:'Neo',dur:'3:55'},{t:'My Mind',a:'Neo',dur:'4:10'},{t:'Amka',a:'Carbon Shades Ent.',dur:'3:57'},{t:'1st Date',a:'Neo',dur:'3:14'},{t:'Already Set Wars!',a:'Carbon Shades Ent.',dur:'4:10'},{t:'Afreecan Santa',a:'Carbon Shades Ent.',dur:'2:44'},{t:'Juu',a:'Carbon Shades Ent.',dur:'4:39'},{t:'Wira',a:'Carbon Shades Ent.',dur:'4:43'},{t:'2Kiseti',a:'Carbon Shades Ent.',dur:'4:56'},{t:'Social Media',a:'Carbon Shades Ent.',dur:'4:18'},{t:'Tellyasum',a:'Carbon Shades Ent.',dur:'3:27'},{t:'Kuta',a:'Carbon Shades Ent.',dur:'3:37'},{t:'Air',a:'Carbon Shades Ent.',dur:'3:30'},{t:'Idhaa ya Mavela',a:'Carbon Shades Ent.',dur:'3:54'},{t:'Patience Pays',a:'Carbon Shades Ent.',dur:'3:17'},{t:'Riiko',a:'Carbon Shades Ent.',dur:'3:27'},{t:'Pain Pains',a:'Neo',dur:'2:47'},{t:'Phear Fobia',a:'Carbon Shades Ent.',dur:'3:16'},{t:'Kipaji',a:'Carbon Shades Ent.',dur:'3:16'},{t:'Weng',a:'Carbon Shades Ent.',dur:'3:43'},{t:'Round 1',a:'Carbon Shades Ent.',dur:'2:58'},{t:'Where Did You Go?',a:'Neo x Sabali',dur:'3:36'},{t:'Never Change',a:'Neo',dur:'4:13'},{t:'Pain',a:'Neo',dur:'2:45'},{t:'Blues',a:'Neo x Horoskop',dur:'3:48'},{t:'A.R',a:'Neo',dur:'4:29'},{t:'The Way Life Goes',a:'Carbon Shades Ent.',dur:'5:17'},{t:'Shamba la Mawe',a:'Carbon Shades Ent.',dur:'3:24'},{t:'Kama Wewe',a:'Carbon Shades Ent.',dur:'3:33'},{t:'Bum Bum',a:'Carbon Shades Ent.',dur:'3:33'},{t:'Fire',a:'The King',dur:'3:41'},{t:'Pass Me the Blunt',a:'Carbon Shades Ent.',dur:'4:16'},{t:'Ukweli',a:'Carbon Shades Ent.',dur:'3:19'},{t:'Gone with the Wind',a:'Neo',dur:'3:29'},{t:'Whispers',a:'Carbon Shades Ent.',dur:'3:23'},{t:'Angels and Demons',a:'Carbon Shades Ent.',dur:'3:54'},{t:'To the World',a:'Neo',dur:'2:27'},{t:'I Remember',a:'Carbon Shades Ent.',dur:'4:18'},{t:'Heroes Day',a:'Neo',dur:'3:20'},{t:'Just a Story',a:'Neo',dur:'3:20'},{t:'Survival',a:'Neo x Sabali',dur:'3:24'},{t:'Dot Com',a:'Neo',dur:'3:30'},{t:'By Any Means',a:'Neo x Horoskop',dur:'2:56'},{t:'My Life',a:'Neo x Horoskop',dur:'3:14'},{t:"If I Don't Die Young",a:'Neo',dur:'2:31'},{t:"Don't Forget",a:'Carbon Shades Ent.',dur:'3:20'},{t:'Nakupenda',a:'Carbon Shades Ent.',dur:'2:54'},{t:'Niko Sawa',a:'Carbon Shades Ent.',dur:'3:41'},{t:'Back to Back',a:'The King',dur:'2:50'},{t:'Trapping',a:'The King',dur:'4:10'},{t:'Out West',a:'The King',dur:'2:55'},{t:"Can't Stop Shrapping",a:'Carbon Shades Ent.',dur:'2:53'},{t:'Criminal',a:'GT x Cutter x Twisted',dur:'3:20'},{t:'Star',a:'GT x Twisted',dur:'3:58'},{t:'Sepa',a:'Cutter x GT x Yung Bmr',dur:'3:46'},{t:'Tmejipin',a:'GT x Cutter',dur:'2:32'},{t:'Untamed',a:'Cutter x GT x Yung Bmr',dur:'3:27'},{t:'Kama Hupigi Kofi',a:'The King',dur:'3:30'},{t:'Maamuzi',a:'JayMo x Neo x Horoskop',dur:'3:20'},{t:'Pita Nao',a:'Carbon Shades Ent.',dur:'3:10'},{t:'Dunia Ina Mambo',a:'Carbon Shades Ent.',dur:'3:45'},{t:'Kioo Cha Jamii',a:'JayMo King Kallullu',dur:'3:20'},{t:'Negus Side V2',a:'Carbon Shades Ent.',dur:'4:22'},{t:'Taratibu',a:'The King',dur:'3:30'}
+];
+const releases=[
+  {t:'Safari',a:'JayMo King Kallullu',e:'🌊',g:'linear-gradient(160deg,#071b2e,#020b14)',yt:'E02429ypvd8'},
+  {t:'Dunia Ina Mambo',a:'Carbon Shades Ent.',e:'🌍',g:'linear-gradient(160deg,#1a0d06,#080402)'},
+  {t:'Where Did You Go?',a:'Neo x Sabali',e:'🎵',g:'linear-gradient(160deg,#071c0e,#030a05)'},
+  {t:'Fire',a:'The King',e:'🔥',g:'linear-gradient(160deg,#1e1204,#0a0702)'},
+  {t:'Criminal',a:'GT x Cutter x Twisted',e:'⚡',g:'linear-gradient(160deg,#14121e,#06060c)'},
+  {t:'Heroes Day',a:'Neo',e:'✊',g:'linear-gradient(160deg,#001a2e,#000c16)'},
+  {t:'Pita Nao',a:'Carbon Shades Ent.',e:'🏃',g:'linear-gradient(160deg,#0a1a0e,#040a06)'},
+  {t:'Kama Hupigi Kofi',a:'The King',e:'👑',g:'linear-gradient(160deg,#1e1608,#0c0b04)'},
+  {t:'Wira',a:'Carbon Shades Ent.',e:'💪',g:'linear-gradient(160deg,#0a1a10,#040a06)'},
+  {t:'Negus Side',a:'Carbon Shades Ent.',e:'✊🏿',g:'linear-gradient(160deg,#1a0a00,#0c0500)'},
+  {t:'Blues',a:'Neo x Horoskop',e:'🌙',g:'linear-gradient(160deg,#06101e,#020608)'},
+  {t:'Untamed',a:'Cutter x GT x Yung Bmr',e:'⚔️',g:'linear-gradient(160deg,#14060a,#08030a)'}
+];
+const products=[
+  {id:'p1',cat:'tshirts',name:'CS Logo Tee',type:'T-Shirt',brand:'CS Prints',desc:'Signature graphic. Premium 200gsm cotton, oversized cut.',emoji:'👕',price:2800,badge:'bg',btxt:'NEW',sizes:['XS','S','M','L','XL','XXL'],col:'linear-gradient(135deg,#0a0a14,#060610)'},
+  {id:'p2',cat:'tshirts',name:'Carbon Wave Tee',type:'T-Shirt',brand:'CS Prints',desc:'Carbon weave graphic. 100% cotton, regular fit.',emoji:'👕',price:2500,badge:'bg',btxt:'NEW',sizes:['S','M','L','XL'],col:'linear-gradient(135deg,#091828,#040f18)'},
+  {id:'p3',cat:'tshirts',name:'Safari Tour Tee',type:'T-Shirt',brand:'CS Prints',desc:"JayMo x CS Prints official Safari artwork. Tour-exclusive.",emoji:'👕',price:3000,badge:'bd',btxt:'LIMITED',sizes:['S','M','L','XL','XXL'],col:'linear-gradient(135deg,#1a1200,#0a0800)'},
+  {id:'p4',cat:'tshirts',name:'Black Excellence Tee',type:'T-Shirt',brand:'CS Prints',desc:'Neo collab. Pan-African. "In the Dream We Trust" back.',emoji:'👕',price:2600,badge:'',btxt:'',sizes:['XS','S','M','L','XL'],col:'linear-gradient(135deg,#0a1a0a,#040d04)'},
+  {id:'p5',cat:'hoodies',name:'CS Classic Hoodie',type:'Hoodie',brand:'CS Prints',desc:'500gsm fleece pullover. Embroidered CS Prints crest.',emoji:'🧥',price:5800,badge:'bg',btxt:'CS PRINTS',sizes:['S','M','L','XL','XXL'],col:'linear-gradient(135deg,#0d0d18,#060610)'},
+  {id:'p6',cat:'hoodies',name:'Carbon Zip Hoodie',type:'Hoodie',brand:'CS Prints',desc:'Full-zip premium. Carbon weave texture on sleeves.',emoji:'🧥',price:6500,badge:'bd',btxt:'LIMITED',sizes:['S','M','L','XL'],col:'linear-gradient(135deg,#14142a,#08080e)'},
+  {id:'p7',cat:'hoodies',name:'Shrap Edition Hoodie',type:'Hoodie',brand:'CS Prints',desc:'GT x CS Prints. Nairobi skyline back print.',emoji:'🧥',price:6000,badge:'bw',btxt:'HOT',sizes:['M','L','XL','XXL'],col:'linear-gradient(135deg,#1c0a0a,#0a0404)'},
+  {id:'p8',cat:'accessories',name:'CS Snapback',type:'Cap',brand:'CS Prints',desc:'6-panel structured. Embroidered CS Prints logo.',emoji:'🧢',price:1800,badge:'bg',btxt:'NEW',sizes:['One Size'],col:'linear-gradient(135deg,#0a0a16,#060610)'},
+  {id:'p9',cat:'accessories',name:'CS Canvas Tote',type:'Tote Bag',brand:'CS Prints',desc:'Heavy-duty canvas. CS Prints screen print. 38×42cm.',emoji:'👜',price:1200,badge:'',btxt:'',sizes:['One Size'],col:'linear-gradient(135deg,#141414,#0a0a0a)'},
+  {id:'tr1',cat:'tracks',name:'Safari Full Mix',type:'Digital Track',brand:'CSE',desc:'JayMo ft. Neo, Horoskop & Da Rebel-lion. WAV + MP3.',emoji:'🎵',price:150,badge:'bd',btxt:'TRACK',sizes:[],col:'linear-gradient(135deg,#071b2e,#020b14)'},
+  {id:'tr2',cat:'tracks',name:'Heroes Day',type:'Digital Track',brand:'CSE',desc:'Neo — Full studio master. WAV + MP3 + stems.',emoji:'🎵',price:120,badge:'bd',btxt:'TRACK',sizes:[],col:'linear-gradient(135deg,#002a3a,#001015)'},
+  {id:'tr3',cat:'tracks',name:'CSE Bundle Vol.1',type:'Bundle',brand:'CSE',desc:'10 tracks — best of Neo, JayMo & Horoskop.',emoji:'💿',price:800,badge:'bg',btxt:'BUNDLE',sizes:[],col:'linear-gradient(135deg,#141420,#0a0a14)'}
+];
+const shopCats=[['all','All'],['tshirts','T-Shirts'],['hoodies','Hoodies'],['accessories','Accessories'],['tracks','Digital']];
+const PM={home:'Home',roster:'Artists',music:'Music',shop:'Shop',releases:'Releases',booking:'Book'};
+
+/* ═══════════ ROUTING ═══════════ */
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nl,.mob-nl').forEach(b=>b.classList.remove('on'));
+  const el=document.getElementById(id);if(el)el.classList.add('on');
+  document.querySelectorAll('.nl').forEach(b=>{if(PM[id]&&b.textContent.trim()===PM[id])b.classList.add('on')});
+  window.scrollTo({top:0,behavior:'smooth'});
+  syncMobLinks(id);
+}
+function syncMobLinks(id){
+  document.querySelectorAll('.mob-nl').forEach(b=>{
+    const t=b.textContent.trim();
+    b.classList.toggle('on',PM[id]&&t.startsWith(PM[id]));
+  });
+}
+
+/* ═══════════ ARTIST PAGES ═══════════ */
+function openArtistPage(aid){
+  const a=artists.find(x=>x.id===aid);if(!a)return;
+  const col=artistColors[aid]||{accent:'#39ff7e',bg:'rgba(57,255,126,.06)',grad:'linear-gradient(135deg,#050507,#0a0a0d)'};
+  const inner=document.getElementById('artist-'+aid+'-inner');
+  if(!inner.dataset.built){
+    inner.dataset.built='1';
+    const collabArtists=a.collabs?a.collabs.map(cid=>artists.find(x=>x.id===cid)).filter(Boolean):[];
+    const merchItems=a.merch?a.merch.map(pid=>products.find(x=>x.id===pid)).filter(Boolean):[];
+    const artTracks=a.tracks;
+    inner.innerHTML=`
+    <div class="ap-hero" style="background:var(--c0)">
+      <div class="ap-bg"><div class="ap-bg-inner" style="background:${col.grad};opacity:.8"></div><div class="ap-bg-grad"></div></div>
+      <div class="ap-ini">${a.ini}</div>
+      <div class="ap-hero-content">
+        <div class="ap-info">
+          <div class="ap-back" onclick="go('roster')"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Artists</div>
+          <div class="ap-genre-badge" style="color:${col.accent};border-color:${col.accent};background:${col.bg}">${a.genre}</div>
+          <div class="ap-name" style="-webkit-text-stroke:0;color:var(--wh)">${a.name}</div>
+          <div class="ap-label">Carbon Shades Entertainment · Nairobi 🇰🇪</div>
+        </div>
+        <div class="ap-stats">
+          <div class="ap-stat"><span class="ap-stat-n" style="color:${col.accent}">${artTracks.length}</span><div class="ap-stat-l">Tracks</div></div>
+          ${collabArtists.length?`<div class="ap-stat"><span class="ap-stat-n">${collabArtists.length}</span><div class="ap-stat-l">Collabs</div></div>`:''}
+          ${merchItems.length?`<div class="ap-stat"><span class="ap-stat-n">${merchItems.length}</span><div class="ap-stat-l">Merch</div></div>`:''}
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--c0);position:relative;z-index:2;padding:0 0 80px">
+      <div class="W" style="padding-top:32px">
+        <div class="ap-body">
+          <div class="ap-main">
+            <div style="padding:26px 24px 14px;border-bottom:1px solid var(--ln);background:var(--c2)">
+              <div style="font-family:var(--M);font-size:7.5px;letter-spacing:4px;color:var(--mu);text-transform:uppercase;margin-bottom:10px">// Bio</div>
+              <p style="font-family:var(--B);font-size:14px;font-weight:400;line-height:1.85;color:var(--mi)">${a.bio}</p>
+            </div>
+            <div style="border-top:2px solid ${col.accent}">
+              <div style="padding:12px 16px;background:var(--c2);border-bottom:1px solid var(--ln);font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center">
+                <span>Discography</span>
+                <a href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank" style="color:${col.accent};text-decoration:none;font-size:7.5px;letter-spacing:2px">Download All on Mdundo →</a>
+              </div>
+              ${artTracks.map((tr,i)=>`
+              <div class="atr">
+                <span class="atr-num">${String(i+1).padStart(2,'0')}</span>
+                <div class="atr-info" onclick="openPM('${tr.t.replace(/'/g,"\'")}','${a.name}')">
+                  <div class="atr-title">${tr.t}</div>
+                  ${tr.ft?`<div class="atr-ft">${tr.ft}</div>`:''}
+                </div>
+                <span class="atr-dur">${tr.dur||''}</span>
+                <div class="atr-acts">
+                  <button class="btn btn-play btn-sm" onclick="openPM('${tr.t.replace(/'/g,"\'")}','${a.name}')" title="Play">
+                    <svg viewBox="0 0 24 24" width="10" height="10"><path d="M8 5v14l11-7z"/></svg>
+                  </button>
+                  <a class="btn btn-dl btn-sm" href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank" title="Download">
+                    <svg viewBox="0 0 24 24" width="10" height="10"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                  </a>
+                </div>
+              </div>`).join('')}
+            </div>
+          </div>
+          <div class="ap-side">
+            ${merchItems.length?`
+            <div class="ap-si-hd">Merch <a onclick="go('shop')">Shop All →</a></div>
+            <div class="ap-merch-grid">
+              ${merchItems.map(p=>`
+              <div class="ap-merch-item" onclick="go('shop');setTimeout(()=>highlightProduct('${p.id}'),200)">
+                <span class="ap-mi-em">${p.emoji}</span>
+                <div class="ap-mi-name">${p.name}</div>
+                <div class="ap-mi-price">KSh ${p.price.toLocaleString()}</div>
+                <div class="ap-mi-add" onclick="event.stopPropagation();quickAdd('${p.id}')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+              </div>`).join('')}
+            </div>`:''
+            }
+            ${collabArtists.length?`
+            <div class="ap-si-hd" style="margin-top:2px">Collaborators <a onclick="go('roster')">All Artists →</a></div>
+            <div class="ap-collab-list">
+              ${collabArtists.map(ca=>`
+              <div class="ap-collab-row" onclick="openArtistPage('${ca.id}')">
+                <span class="ap-co-ini" style="color:${(artistColors[ca.id]||{}).accent||'var(--g)'}">${ca.ini}</span>
+                <div class="ap-co-info"><div class="ap-co-name">${ca.name}</div><div class="ap-co-genre">${ca.genre}</div></div>
+                <span class="ap-co-arr">→</span>
+              </div>`).join('')}
+            </div>`:''
+            }
+            <div class="ap-si-hd" style="margin-top:2px">Links</div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+              <a href="https://www.youtube.com/@CARBONSHADESENTERTAINMENT" target="_blank" class="btn btn-yt" style="width:100%;justify-content:center"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/></svg>YouTube Channel</a>
+              <a href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank" class="btn btn-ol" style="width:100%;justify-content:center"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Download on Mdundo</a>
+              <button class="btn btn-g" style="width:100%;justify-content:center" onclick="go('booking')"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Book ${a.name.split(' ')[0]}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+  go('artist-'+aid);
+  document.querySelectorAll('.nl').forEach(b=>{if(b.textContent.trim()==='Artists')b.classList.add('on')});
+}
+
+/* ═══════════ CART ═══════════ */
+let cart=[],selSizes={},toastT;
+function toast(msg,ic='✓'){clearTimeout(toastT);document.getElementById('tMsg').textContent=msg;document.getElementById('tIc').textContent=ic;document.getElementById('toast').classList.add('on');toastT=setTimeout(()=>document.getElementById('toast').classList.remove('on'),2800)}
+function addCart(p,sz=''){const k=p.id+(sz?'-'+sz:'');const ex=cart.find(c=>c.key===k);if(ex)ex.qty++;else cart.push({key:k,id:p.id,name:p.name,type:p.type,size:sz,qty:1,price:p.price,emoji:p.emoji});renderCart();toast(`${p.name}${sz?' ('+sz+')':''} added to cart`,'🛒')}
+function rmCart(k){cart=cart.filter(c=>c.key!==k);renderCart()}
+function adjQty(k,d){const it=cart.find(c=>c.key===k);if(it)it.qty=Math.max(1,it.qty+d);renderCart()}
+function renderCart(){
+  const total=cart.reduce((s,c)=>s+c.qty,0);
+  const sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cbadge').textContent=total;
+  document.getElementById('cdCount').textContent=total+' item'+(total!==1?'s':'');
+  document.getElementById('cdSub').textContent=sub.toLocaleString();
+  document.getElementById('cdTotal').textContent=sub.toLocaleString();
+  const mc=document.getElementById('mobCC');if(mc)mc.textContent=total;
+  const el=document.getElementById('cdItems');
+  if(!cart.length){el.innerHTML='<div class="cd-nil"><div class="cd-nil-ic">🛍️</div><div class="cd-nil-t">Cart is empty</div><div class="cd-nil-s">Browse the store to add items</div></div>';return}
+  el.innerHTML=cart.map(c=>`<div class="ci"><div class="ci-th">${c.emoji}</div><div class="ci-info"><div class="ci-name">${c.name}</div><div class="ci-meta">${c.type}${c.size?' · '+c.size:''} · KSh ${c.price.toLocaleString()}</div><div class="ci-ctrl"><button class="ci-qb" onclick="adjQty('${c.key}',-1)">−</button><span class="ci-qn">${c.qty}</span><button class="ci-qb" onclick="adjQty('${c.key}',1)">+</button><button class="ci-rm" onclick="rmCart('${c.key}')">Remove</button></div></div><div class="ci-p">KSh ${(c.price*c.qty).toLocaleString()}</div></div>`).join('');
+}
+function toggleCart(){document.getElementById('cart-dr').classList.toggle('open');document.getElementById('cov').classList.toggle('on')}
+function checkout(){if(!cart.length){toast('Cart is empty','\u{1F622}');return}const tot=cart.reduce((s,c)=>s+c.price*c.qty,0).toLocaleString();alert('COMPLETE YOUR ORDER\n\nDM @csprints_clothing on Instagram\nEmail: shop@carbonshades.co.ke\n\nTotal: KSh '+tot+'\nM-Pesa: Till 1234567 / PayBill 123456 Acc: CSE');toggleCart()}
+function quickAdd(pid){const p=products.find(x=>x.id===pid);if(!p)return;if(p.sizes.length){const sz=selSizes[pid]||p.sizes[0];addCart(p,sz)}else addCart(p)}
+
+/* ═══════════ PLAYER ═══════════ */
+let filtT=[...catalogue],curIdx=-1;
+function ytURL(t,yt){return yt?'https://www.youtube.com/watch?v='+yt:'https://www.youtube.com/results?search_query='+encodeURIComponent('Carbon Shades Entertainment '+t)}
+function openPM(title,artist,yt){
+  const id=yt||ytIDs[title];
+  document.getElementById('pmT').textContent=title;
+  document.getElementById('pmAr').textContent=artist||'Carbon Shades Entertainment';
+  document.getElementById('pmYT').href=ytURL(title,id);
+  document.getElementById('pmDL').href='https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment';
+  if(id){document.getElementById('ytFrame').innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay;encrypted-media" allowfullscreen></iframe>'}
+  else{document.getElementById('ytFrame').innerHTML='<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#08080b;text-align:center;padding:24px"><div style="font-family:var(--D);font-size:28px;font-weight:700;font-style:italic;color:var(--wh);text-transform:uppercase">'+title+'</div><div style="font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu)">'+( artist||'Carbon Shades')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a href="'+ytURL(title,id)+'" target="_blank" class="btn btn-yt btn-sm">Search on YouTube →</a><a href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank" class="btn btn-ol btn-sm">Download on Mdundo</a></div></div>';window.open(ytURL(title,id),'_blank')}
+  document.getElementById('player').classList.add('on');document.body.style.overflow='hidden';
+  document.querySelectorAll('.tr,.atr').forEach(r=>r.classList.toggle('now',r.dataset.t===title));
+}
+function closePM(){document.getElementById('player').classList.remove('on');document.getElementById('ytFrame').innerHTML='';document.body.style.overflow='';document.querySelectorAll('.tr,.atr').forEach(r=>r.classList.remove('now'))}
+function adjTrack(d){
+  const cur=filtT.findIndex((s,i)=>i===curIdx);
+  curIdx=Math.max(0,Math.min(filtT.length-1,(curIdx<0?0:curIdx)+d));
+  const s=filtT[curIdx];openPM(s.t,s.a);
+}
+function bgPM(e){if(e.target===document.getElementById('player'))closePM()}
+
+/* ═══════════ ROSTER GRID ═══════════ */
+function buildRoster(elId,limit=0){
+  const el=document.getElementById(elId);if(!el)return;el.innerHTML='';
+  (limit?artists.slice(0,limit):artists).forEach(a=>{
+    const col=artistColors[a.id]||{accent:'#39ff7e'};
+    const c=document.createElement('div');c.className='ac';
+    c.innerHTML=`<div class="ac-top"><span class="ac-ini" style="color:var(--c3)">${a.ini}</span><span class="ac-genre">${a.genre.replace(' · ','<br>')}</span></div>
+    <div class="ac-body"><div class="ac-name">${a.name}</div><div class="ac-bio">${a.bio.slice(0,80)}…</div><div class="ac-rule"></div>
+    ${a.tracks.slice(0,3).map((t,n)=>`<div class="ac-tr"><span class="ac-tn">${String(n+1).padStart(2,'0')}</span><span class="ac-tt">${t.t}</span><div class="ac-pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>`).join('')}</div>
+    <div class="ac-foot"><span class="ac-cta" style="color:${col.accent}">Open Page →</span><span class="ac-cnt">${a.tracks.length} tracks</span></div>`;
+    c.addEventListener('click',()=>openArtistPage(a.id));
+    // hover accent color
+    c.style.setProperty('--a',col.accent);
+    el.appendChild(c);
+  });
+}
+
+/* ═══════════ MUSIC BROWSER ═══════════ */
+let activeF='all';
+function buildFilters(){
+  const el=document.getElementById('mFilters');if(!el)return;el.innerHTML='';
+  [['all','All Tracks'],['neo','Neo'],['jaymo','JayMo'],['horoskop','Horoskop'],['gt','G.T'],['sabali','Sabali'],['king','The King'],['rebel','Da Rebel-lion']].forEach(([k,lbl])=>{
+    const cnt=k==='all'?catalogue.length:catalogue.filter(s=>s.a.toLowerCase().includes(k==='rebel'?'rebel':k==='king'?'the king':k==='gt'?'gt':k)).length;
+    const d=document.createElement('div');d.className='mf'+(k==='all'?' on':'');
+    d.innerHTML=`<span class="mf-n">${lbl}</span><span class="mf-c">${cnt}</span>`;
+    d.addEventListener('click',()=>{activeF=k;document.querySelectorAll('.mf').forEach(x=>x.classList.remove('on'));d.classList.add('on');renderTracks()});
+    el.appendChild(d);
+  });
+}
+function renderTracks(q=''){
+  const el=document.getElementById('tList');if(!el)return;
+  const term=q.toLowerCase();
+  filtT=catalogue.filter(s=>{
+    const fm=activeF==='all'||s.a.toLowerCase().includes(activeF==='rebel'?'rebel':activeF==='king'?'the king':activeF==='gt'?'gt':activeF);
+    return fm&&(!term||s.t.toLowerCase().includes(term)||s.a.toLowerCase().includes(term));
+  });
+  const ct=document.getElementById('trackCt');if(ct)ct.textContent=filtT.length+' tracks';
+  el.innerHTML='';
+  filtT.forEach((s,i)=>{
+    const r=document.createElement('div');r.className='tr';r.dataset.t=s.t;
+    r.innerHTML=`<span class="tr-num">${String(i+1).padStart(2,'0')}</span><div class="tr-info"><div class="tr-title">${s.t}</div><div class="tr-artist">${s.a}</div></div><span class="tr-dur">${s.dur}</span><div class="tr-acts"><button class="trb play" title="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><a class="trb dl" href="https://play.mdundo.com/artist/105865/Carbon-Shades-Entertainment" target="_blank" title="Download on Mdundo" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></a></div>`;
+    r.querySelector('.tr-info').addEventListener('click',()=>{curIdx=i;openPM(s.t,s.a)});
+    r.querySelector('.trb.play').addEventListener('click',(e)=>{e.stopPropagation();curIdx=i;openPM(s.t,s.a)});
+    el.appendChild(r);
+  });
+}
+document.getElementById('mSearch').addEventListener('input',function(){renderTracks(this.value)});
+
+/* ═══════════ SHOP ═══════════ */
+let activeCat='all';
+function buildShopTabs(){
+  const el=document.getElementById('shopTabs');if(!el)return;el.innerHTML='';
+  shopCats.forEach(([k,lbl])=>{
+    const cnt=k==='all'?products.length:products.filter(p=>p.cat===k).length;
+    const b=document.createElement('button');b.className='sc-t'+(k==='all'?' on':'');b.textContent=lbl+' ('+cnt+')';
+    b.addEventListener('click',()=>{activeCat=k;document.querySelectorAll('.sc-t').forEach(x=>x.classList.remove('on'));b.classList.add('on');buildShopGrid()});
+    el.appendChild(b);
+  });
+}
+function filterShop(cat){activeCat=cat;document.querySelectorAll('.sc-t').forEach(b=>b.classList.toggle('on',b.textContent.startsWith(shopCats.find(x=>x[0]===cat)?.[1]||'')));buildShopGrid();go('shop')}
+function buildShopGrid(elId){
+  const target=elId||'shopGrid';
+  const el=document.getElementById(target);if(!el)return;
+  let items=activeCat==='all'?[...products]:products.filter(p=>p.cat===activeCat);
+  const sort=document.getElementById('shopSort');
+  if(sort){const sv=sort.value;if(sv==='price-asc')items.sort((a,b)=>a.price-b.price);else if(sv==='price-desc')items.sort((a,b)=>b.price-a.price);else if(sv==='name')items.sort((a,b)=>a.name.localeCompare(b.name))}
+  el.innerHTML='';
+  items.forEach(p=>{
+    if(!selSizes[p.id])selSizes[p.id]=p.sizes[0]||'';
+    const c=document.createElement('div');c.className='pc';
+    const sizesHtml=p.sizes.length?'<div class="p-sizes" id="sz-'+p.id+'">'+p.sizes.map(s=>'<div class="sz'+(selSizes[p.id]===s?' on':'')+'" data-pid="'+p.id+'" data-sz="'+s+'">'+s+'</div>').join('')+'</div>':'';
+    c.innerHTML='<div class="pt"><div class="pt-bg" style="background:'+p.col+'"></div><span class="pt-em">'+p.emoji+'</span>'+(p.badge?'<span class="pbg '+p.badge+'">'+p.btxt+'</span>':'')+'</div><div class="pb"><div class="p-brand">'+p.brand+'</div><div class="p-name">'+p.name+'</div><div class="p-desc">'+p.desc+'</div>'+sizesHtml+'<div class="p-foot"><div class="p-price"><span class="curr">KSh </span>'+p.price.toLocaleString()+'</div><button class="p-add" data-add="'+p.id+'"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Add to Cart</button></div></div>';
+    c.querySelectorAll('[data-sz]').forEach(szEl=>szEl.addEventListener('click',()=>pickSz(szEl.dataset.pid,szEl.dataset.sz,szEl)));
+    c.querySelector('[data-add]').addEventListener('click',()=>handleAdd(p.id));
+    el.appendChild(c);
+  });
+  // Home shop preview (6 items)
+  const hs=document.getElementById('homeShop');
+  if(hs&&target==='shopGrid'){const prev=products.slice(0,4);hs.innerHTML='';prev.forEach(p=>{const c=document.createElement('div');c.className='pc';c.innerHTML='<div class="pt" style="cursor:pointer"><div class="pt-bg" style="background:'+p.col+'"></div><span class="pt-em">'+p.emoji+'</span>'+(p.badge?'<span class="pbg '+p.badge+'">'+p.btxt+'</span>':'')+'</div><div class="pb"><div class="p-brand">'+p.brand+'</div><div class="p-name">'+p.name+'</div><div class="p-foot"><div class="p-price"><span class="curr">KSh </span>'+p.price.toLocaleString()+'</div><button class="p-add" data-add="'+p.id+'"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Add</button></div></div>';c.querySelector('.pt').addEventListener('click',()=>go('shop'));c.querySelector('[data-add]').addEventListener('click',(e)=>{e.stopPropagation();quickAdd(p.id)});hs.appendChild(c)})}
+}
+function pickSz(pid,sz,el){selSizes[pid]=sz;document.querySelectorAll('#sz-'+pid+' .sz').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+function handleAdd(pid){const p=products.find(x=>x.id===pid);if(!p)return;if(p.sizes.length&&!selSizes[pid]){toast('Select a size first','⚠️');return}addCart(p,selSizes[pid]||'')}
+function highlightProduct(pid){const el=document.querySelector('[data-pid="'+pid+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid var(--g)';setTimeout(()=>el.style.outline='',2000)}}
+
+/* ═══════════ RELEASES ═══════════ */
+function buildReleases(){
+  const el=document.getElementById('relGrid');if(!el)return;el.innerHTML='';
+  releases.forEach(r=>{
+    const c=document.createElement('div');c.className='rc';
+    c.innerHTML=`<div class="rc-img"><div class="rc-bg" style="background:${r.g}"></div><span class="rc-em">${r.e}</span><div class="rc-play"><div class="rc-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="rc-body"><div class="rc-title">${r.t}</div><div class="rc-artist">${r.a}</div></div>`;
+    c.addEventListener('click',()=>openPM(r.t,r.a,r.yt||ytIDs[r.t]));
+    el.appendChild(c);
+  });
+}
+
+/* ═══════════ HOME FEATURED ═══════════ */
+function buildHomeFeat(){
+  const el=document.getElementById('homeFeat');if(!el)return;
+  const m=releases[0];const sides=releases.slice(1,4);
+  el.innerHTML=`<div class="feat-main" onclick="openPM('${m.t}','${m.a}','${m.yt||''}')">
+    <div class="fm-img"><div class="fm-bg" style="background:${m.g}"></div><span style="position:relative;z-index:1;font-size:80px">${m.e}</span></div>
+    <div class="fm-body"><span class="fm-kick">// Latest Drop</span><div class="fm-t">${m.t}</div><div class="fm-meta">${m.a}</div></div>
+  </div>
+  ${sides.map(r=>`<div class="feat-sm" onclick="openPM('${r.t}','${r.a}')"><div class="fs-k">// Recent</div><div class="fs-t">${r.t}</div><div class="fs-a">${r.a}</div></div>`).join('')}`;
+}
+
+/* ═══════════ TICKER ═══════════ */
+function buildTicker(){
+  const el=document.getElementById('tickerEl');if(!el)return;
+  const items=[...catalogue.slice(0,14).map(s=>s.t),'Carbon Shades Ent.','Nairobi 🇰🇪','In The Dream We Trust','7 Artists · 76 Tracks'];
+  const half=items.map(i=>`<span class="ti">${i}</span><span class="tsep">◆</span>`).join('');
+  el.innerHTML=half+half;
+}
+
+/* ═══════════ BOOKING ═══════════ */
+function buildACH(){
+  const el=document.getElementById('achGrid');if(!el)return;el.innerHTML='';
+  artists.forEach(a=>{
+    const d=document.createElement('label');d.className='ach';
+    d.innerHTML=`<input type="checkbox" value="${a.id}" onchange="this.closest('.ach').classList.toggle('on',this.checked)"><div><div class="ach-n">${a.name}</div><div class="ach-g-t">${a.genre}</div></div>`;
+    el.appendChild(d);
+  });
+}
+function submitBooking(){
+  if(['bfName','bfPhone','bfEmail','bfType','bfDate','bfVenue'].some(id=>!document.getElementById(id).value.trim())){toast('Please fill all required fields','⚠️');return}
+  document.getElementById('bfInner').style.display='none';document.getElementById('bfOk').classList.add('on');toast('Booking request sent!','✅');
+}
+function resetBook(){
+  document.getElementById('bfInner').style.display='block';document.getElementById('bfOk').classList.remove('on');
+  ['bfName','bfPhone','bfEmail','bfVenue','bfMsg'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  ['bfType','bfDate','bfBudget'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  document.querySelectorAll('.ach').forEach(c=>{c.classList.remove('on');const cb=c.querySelector('input');if(cb)cb.checked=false});
+}
+
+/* ═══════════ SEARCH ═══════════ */
+const gQ=document.getElementById('gQ'),srD=document.getElementById('srD'),nClr=document.getElementById('nClr');
+function hl(s,q){return s.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')}
+function clrGS(){gQ.value='';srD.classList.remove('on');nClr.classList.remove('vis');gQ.focus()}
+function clsGS(){srD.classList.remove('on')}
+function runGS(q){
+  const t=q.trim().toLowerCase();
+  if(t.length<2){srD.classList.remove('on');nClr.classList.remove('vis');return}
+  nClr.classList.add('vis');
+  const flat=[];
+  artists.filter(a=>a.name.toLowerCase().includes(t)||a.genre.toLowerCase().includes(t)).forEach(a=>flat.push({type:'artist',name:a.name,sub:a.genre,icon:'🎤',badge:'bga',bt:'ARTIST',fn:()=>{clsGS();openArtistPage(a.id)}}));
+  releases.filter(r=>r.t.toLowerCase().includes(t)||r.a.toLowerCase().includes(t)).forEach(r=>flat.push({type:'release',name:r.t,sub:r.a,icon:r.e,badge:'bgr',bt:'RELEASE',fn:()=>{clsGS();go('releases');setTimeout(()=>openPM(r.t,r.a,r.yt),200)}}));
+  products.filter(p=>p.name.toLowerCase().includes(t)||p.type.toLowerCase().includes(t)||p.desc.toLowerCase().includes(t)).forEach(p=>flat.push({type:'product',name:p.name,sub:'KSh '+p.price.toLocaleString()+' · '+p.type,icon:p.emoji,badge:'bgp',bt:'MERCH',fn:()=>{clsGS();go('shop');setTimeout(()=>highlightProduct(p.id),300)}}));
+  catalogue.filter(s=>s.t.toLowerCase().includes(t)||s.a.toLowerCase().includes(t)).slice(0,6).forEach(s=>flat.push({type:'track',name:s.t,sub:s.a+' · '+s.dur,icon:'🎵',badge:'bgt',bt:'TRACK',fn:()=>{clsGS();go('music');setTimeout(()=>openPM(s.t,s.a),200)}}));
+  if(!flat.length){srD.innerHTML='<div class="sr-nil">No results for "'+t+'"</div>';srD.classList.add('on');return}
+  const sects={artist:[],release:[],product:[],track:[]};flat.forEach(r=>sects[r.type].push(r));
+  const lbls={artist:'Artists',release:'Releases',product:'Merch & Store',track:'Tracks'};
+  let html=`<div class="sr-hd"><span>Search Results</span><span class="sr-ct">${flat.length} found</span></div>`;
+  ['artist','release','product','track'].forEach(k=>{
+    if(!sects[k].length)return;
+    html+=`<div class="sr-sec">${lbls[k]}</div>`;
+    sects[k].forEach(r=>{html+=`<div class="sr-row" tabindex="0"><div class="sr-ic">${r.icon}</div><div class="sr-inf"><div class="sr-nm">${hl(r.name,t)}</div><div class="sr-sb">${r.sub}</div></div><span class="sr-bg ${r.badge}">${r.bt}</span></div>`});
+  });
+  srD.innerHTML=html;srD.classList.add('on');
+  let fi=0;['artist','release','product','track'].forEach(k=>sects[k].forEach(r=>{
+    const row=srD.querySelectorAll('.sr-row')[fi];if(row){row.addEventListener('click',()=>r.fn());row.addEventListener('keydown',e=>{if(e.key==='Enter')r.fn()})}fi++;
+  }));
+}
+gQ.addEventListener('input',()=>runGS(gQ.value));
+gQ.addEventListener('keydown',e=>{if(e.key==='Escape')clrGS();if(e.key==='ArrowDown'){const rows=srD.querySelectorAll('.sr-row');if(rows[0])rows[0].focus()}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();gQ.focus();gQ.select()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.n-sw'))clsGS()});
+
+/* ═══════════ MOBILE NAV ═══════════ */
+let mobOpen=false;
+function toggleMob(){
+  mobOpen=!mobOpen;
+  document.getElementById('mob-nav').classList.toggle('open',mobOpen);
+  document.getElementById('hamBtn').classList.toggle('open',mobOpen);
+  document.body.style.overflow=mobOpen?'hidden':'';
+}
+function mobGo(id){go(id);if(mobOpen)toggleMob()}
+document.getElementById('mobQ').addEventListener('input',function(){
+  const q=this.value.trim().toLowerCase();
+  const el=document.getElementById('mobSrD');
+  if(q.length<2){el.style.display='none';el.innerHTML='';return}
+  const res=[];
+  artists.filter(a=>a.name.toLowerCase().includes(q)).forEach(a=>res.push({icon:'🎤',name:a.name,sub:a.genre,fn:()=>{toggleMob();openArtistPage(a.id)}}));
+  products.filter(p=>p.name.toLowerCase().includes(q)).slice(0,3).forEach(p=>res.push({icon:p.emoji,name:p.name,sub:'KSh '+p.price.toLocaleString(),fn:()=>{toggleMob();go('shop')}}));
+  catalogue.filter(s=>s.t.toLowerCase().includes(q)||s.a.toLowerCase().includes(q)).slice(0,5).forEach(s=>res.push({icon:'🎵',name:s.t,sub:s.a,fn:()=>{toggleMob();go('music');setTimeout(()=>openPM(s.t,s.a),200)}}));
+  if(!res.length){el.innerHTML='<div style="padding:12px 16px;font-family:var(--M);font-size:8px;letter-spacing:3px;color:var(--mu);text-transform:uppercase">No results</div>';el.style.display='block';return}
+  el.innerHTML=res.map((r,i)=>`<div class="sr-row" style="background:var(--c2);margin-bottom:1px"><div class="sr-ic">${r.icon}</div><div class="sr-inf"><div class="sr-nm">${r.name}</div><div class="sr-sb">${r.sub}</div></div></div>`).join('');
+  el.style.display='block';
+  el.querySelectorAll('.sr-row').forEach((row,i)=>row.addEventListener('click',()=>res[i].fn()));
+});
+
+/* ═══════════ INIT ═══════════ */
+renderCart();
+buildTicker();
+buildHomeFeat();
+buildRoster('homeRoster', 4);
+buildRoster('fullRoster');
+buildFilters();
+renderTracks();
+buildShopTabs();
+buildShopGrid('shopGrid');
+buildReleases();
+buildACH();
+</script>
+</body>
+</html>
